@@ -102,21 +102,21 @@
     </div>
     <div class="ov-item ov-green">
         <div class="ov-label">Faturamento</div>
-        <div class="ov-value">R$ 6.260,00</div>
+        <div class="ov-value">R$ 6.080,00</div>
     </div>
     <div class="ov-item">
         <div class="ov-label">ROI</div>
-        <div class="ov-value">4,88x</div>
+        <div class="ov-value">5,71x</div>
     </div>
     <div class="ov-item ov-orange">
         <div class="ov-label">ROAS</div>
-        <div class="ov-value">R$ 5,88</div>
+        <div class="ov-value">R$ 5,71</div>
     </div>
 </div>
 
 <div class="content">
 
-    <div class="note-box warn"><b>Premissa assumida:</b> os valores abaixo consideram as 2 vendas de tratamento como clientes distintos das 7 avaliações (não como upsell de quem já avaliou) — ou seja, 9 clientes únicos no total. Se algum tratamento for upsell de quem já fez avaliação neste mês, o CAC por cliente cai e o ROI por cliente sobe. Avisar se for o caso pra eu recalcular.</div>
+    <div class="note-box warn"><b>No-show:</b> das 7 avaliações agendadas, 1 foi no-show e não pagou — por isso o faturamento considera 6 avaliações pagas, não 7. <b>Premissa assumida:</b> os 2 tratamentos são tratados como vendas separadas das 6 avaliações pagas (upsell não confirmado) — avisar se algum tratamento vier de quem já avaliou neste mês, que recalculo.</div>
 
     <div class="section-header">
         <h3>Faturamento do Mês</h3>
@@ -130,20 +130,20 @@
             </thead>
             <tbody>
                 <tr>
-                    <td class="bold">Avaliação</td><td>7</td><td>R$ 180,00</td><td class="green">R$ 1.260,00</td>
+                    <td class="bold">Avaliação (paga)</td><td>6 <span style="color:var(--text-muted);font-size:12px;">(7 agendadas − 1 no-show)</span></td><td>R$ 180,00</td><td class="green">R$ 1.080,00</td>
                 </tr>
                 <tr>
                     <td class="bold">Tratamento</td><td>2</td><td>R$ 2.500,00</td><td class="green">R$ 5.000,00</td>
                 </tr>
                 <tr>
-                    <td class="bold">Total</td><td class="bold">9 transações</td><td>—</td><td class="bold green">R$ 6.260,00</td>
+                    <td class="bold">Total</td><td class="bold">8 transações pagas</td><td>—</td><td class="bold green">R$ 6.080,00</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
     <div class="section-header">
-        <h3>CAC — Custo de Aquisição de Cliente</h3>
+        <h3>CAC — por Tipo de Venda</h3>
         <div class="section-line"></div>
     </div>
 
@@ -154,17 +154,18 @@
             </thead>
             <tbody>
                 <tr>
-                    <td class="bold">CAC por transação</td><td>R$ 1.064,80 ÷ 9</td><td class="orange">R$ 118,31</td>
+                    <td class="bold">CAC por avaliação paga</td><td>R$ 1.064,80 ÷ 6</td><td class="orange">R$ 177,47</td>
                 </tr>
                 <tr>
-                    <td class="bold">CAC por cliente único</td><td>R$ 1.064,80 ÷ 9</td><td class="orange">R$ 118,31</td>
+                    <td class="bold">CAC por tratamento</td><td>R$ 1.064,80 ÷ 2</td><td class="orange">R$ 532,40</td>
                 </tr>
                 <tr>
-                    <td class="bold">Ticket médio por transação</td><td>R$ 6.260,00 ÷ 9</td><td class="purple">R$ 695,56</td>
+                    <td class="bold">Ticket médio por transação paga</td><td>R$ 6.080,00 ÷ 8</td><td class="purple">R$ 760,00</td>
                 </tr>
             </tbody>
         </table>
     </div>
+    <div class="note-box">O CAC de cada linha usa o investimento total do mês (R$ 1.064,80) contra o volume daquela linha — como a mesma verba de tráfego gera avaliação e, depois, tratamento, os dois números não devem ser somados (isso contaria a verba duas vezes).</div>
 
     <div class="section-header">
         <h3>ROI e ROAS</h3>
@@ -178,40 +179,52 @@
             </thead>
             <tbody>
                 <tr>
-                    <td class="bold">ROI</td><td>(R$ 6.260,00 − R$ 1.064,80) ÷ R$ 1.064,80</td><td class="green">4,88x (lucro de 4,88 vezes o investimento)</td>
+                    <td class="bold">ROI (retorno sobre o investido)</td><td>R$ 6.080,00 ÷ R$ 1.064,80</td><td class="green">5,71x (cada R$1 investido voltou R$5,71 em faturamento)</td>
                 </tr>
                 <tr>
-                    <td class="bold">ROAS</td><td>R$ 6.260,00 ÷ R$ 1.064,80</td><td class="green">R$ 5,88 por R$1 investido</td>
+                    <td class="bold">ROAS</td><td>R$ 6.080,00 ÷ R$ 1.064,80</td><td class="green">R$ 5,71 por R$1 investido</td>
                 </tr>
                 <tr>
-                    <td class="bold">Lucro bruto sobre a verba</td><td>R$ 6.260,00 − R$ 1.064,80</td><td class="green">R$ 5.195,20</td>
+                    <td class="bold">Lucro bruto sobre a verba</td><td>R$ 6.080,00 − R$ 1.064,80</td><td class="green">R$ 5.015,20</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
     <div class="section-header">
-        <h3>Taxa de Conversão</h3>
+        <h3>Funil de Conversão</h3>
         <div class="section-line"></div>
     </div>
 
     <div class="card">
         <table>
             <thead>
-                <tr><th>Métrica</th><th>Cálculo</th><th>Resultado</th></tr>
+                <tr><th>Etapa</th><th>Volume</th><th>Taxa</th><th>Cálculo</th></tr>
             </thead>
             <tbody>
                 <tr>
-                    <td class="bold">Conversas + Leads gerados no mês</td><td>106 (WhatsApp) + 6 (Site)</td><td>112</td>
+                    <td class="bold">Leads / Conversas geradas</td><td>112</td><td>—</td><td>106 WhatsApp + 6 Site</td>
                 </tr>
                 <tr>
-                    <td class="bold">Taxa de conversão em venda</td><td>9 ÷ 112</td><td class="purple">8,04%</td>
+                    <td class="bold">Lead → Consulta (agendada)</td><td>7</td><td class="purple">6,25%</td><td>7 ÷ 112</td>
+                </tr>
+                <tr>
+                    <td class="bold">Taxa de No-show</td><td>1</td><td class="orange">14,29%</td><td>1 ÷ 7 agendadas</td>
+                </tr>
+                <tr>
+                    <td class="bold">Consultas realizadas (pagas)</td><td>6</td><td class="green">85,71%</td><td>6 ÷ 7 agendadas</td>
+                </tr>
+                <tr>
+                    <td class="bold">Consulta → Tratamento</td><td>2</td><td class="purple">33,33%</td><td>2 ÷ 6 realizadas</td>
+                </tr>
+                <tr>
+                    <td class="bold">Geral: Lead → Tratamento</td><td>2</td><td class="purple">1,79%</td><td>2 ÷ 112</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <div class="note-box"><b>Sobre esses números:</b> o investimento considerado é só o de Meta Ads de novembro (R$ 1.064,80, conforme relatório do mês) — não há Google Ads rodando pra este cliente. Faturamento e volume de vendas (7 avaliações + 2 tratamentos) foram informados diretamente pelo Erik, não vêm de um CRM integrado — qualquer venda fechada fora dessa contagem (ex. de meses anteriores que fechou agora) não está refletida aqui.</div>
+    <div class="note-box"><b>Sobre esses números:</b> o investimento considerado é só o de Meta Ads de novembro (R$ 1.064,80, conforme relatório do mês) — não há Google Ads rodando pra este cliente. Faturamento e volume de vendas (7 avaliações agendadas, 1 no-show, 2 tratamentos) foram informados diretamente pelo Erik, não vêm de um CRM integrado — qualquer venda fechada fora dessa contagem (ex. de meses anteriores que fechou agora) não está refletida aqui.</div>
 
 </div>
 
