@@ -53,7 +53,7 @@
             border: 1px solid rgba(139,127,214,0.3);
         }
         .overview {
-            display: grid; grid-template-columns: repeat(4, 1fr);
+            display: grid; grid-template-columns: repeat(3, 1fr);
             gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);
         }
         .ov-item { background: var(--card); padding: 24px 28px; }
@@ -104,13 +104,10 @@
         <div class="ov-label">Faturamento</div>
         <div class="ov-value">R$ 6.080,00</div>
     </div>
-    <div class="ov-item">
-        <div class="ov-label">ROI</div>
-        <div class="ov-value">5,71x</div>
-    </div>
     <div class="ov-item ov-orange">
         <div class="ov-label">ROAS</div>
-        <div class="ov-value">R$ 5,71</div>
+        <div class="ov-value">5,71x</div>
+        <div class="ov-sub">R$ 5,71 em faturamento por R$1 investido</div>
     </div>
 </div>
 
@@ -168,7 +165,7 @@
     <div class="note-box">O CAC de cada linha usa o investimento total do mês (R$ 1.064,80) contra o volume daquela linha — como a mesma verba de tráfego gera avaliação e, depois, tratamento, os dois números não devem ser somados (isso contaria a verba duas vezes).</div>
 
     <div class="section-header">
-        <h3>ROI e ROAS</h3>
+        <h3>ROAS</h3>
         <div class="section-line"></div>
     </div>
 
@@ -179,10 +176,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td class="bold">ROI (retorno sobre o investido)</td><td>R$ 6.080,00 ÷ R$ 1.064,80</td><td class="green">5,71x (cada R$1 investido voltou R$5,71 em faturamento)</td>
-                </tr>
-                <tr>
-                    <td class="bold">ROAS</td><td>R$ 6.080,00 ÷ R$ 1.064,80</td><td class="green">R$ 5,71 por R$1 investido</td>
+                    <td class="bold">ROAS</td><td>R$ 6.080,00 ÷ R$ 1.064,80</td><td class="green">5,71x (R$5,71 em faturamento por R$1 investido)</td>
                 </tr>
                 <tr>
                     <td class="bold">Lucro bruto sobre a verba</td><td>R$ 6.080,00 − R$ 1.064,80</td><td class="green">R$ 5.015,20</td>
