@@ -65,12 +65,12 @@
         }
 
         .overview {
-            display: grid; grid-template-columns: repeat(5, 1fr);
+            display: grid; grid-template-columns: repeat(6, 1fr);
             gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);
         }
-        .ov-item { background: var(--card); padding: 24px 28px; }
+        .ov-item { background: var(--card); padding: 24px 18px; }
         .ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
-        .ov-value { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .ov-value { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
         .ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
         .ov-purple .ov-value { color: #B8AEF0; }
         .ov-green .ov-value  { color: var(--green); }
@@ -119,8 +119,30 @@
         .met-value.teal   { color: var(--teal); }
         .met-value.orange { color: var(--orange); }
 
+        .ads-section { border-top: 1px solid var(--border); padding: 20px 28px 24px; }
+        .ads-heading { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+        td { font-size: 13px; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        td.bold   { font-weight: 600; }
+        td.green  { color: var(--green); font-weight: 600; }
+        td.orange { color: var(--orange); font-weight: 600; }
+        td.teal   { color: var(--teal); font-weight: 600; }
+        td.muted  { color: var(--text-muted); }
+
+        .chip { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+        .chip-best { background: rgba(74,222,128,0.15); color: var(--green); }
+        .chip-vol  { background: rgba(161,161,170,0.15); color: var(--purple-light); }
+        .chip-warn { background: rgba(251,146,60,0.15); color: var(--orange); }
+        .chip-new  { background: rgba(148,163,184,0.12); color: var(--teal); }
+
         .note-box { margin: 0 0 20px; padding: 12px 16px; background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.25); border-radius: 10px; font-size: 12px; color: var(--text-muted); }
         .note-box b { color: var(--teal); }
+        .note-box.inline { margin: 0 28px 0; border-radius: 8px; }
+
+        .ad-link { color: var(--purple-light); text-decoration: none; border-bottom: 1px dotted rgba(161,161,170,0.5); }
+        .ad-link:hover { border-bottom-style: solid; }
 
         .footer { text-align: center; padding: 28px 56px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
         .footer span { color: #B8AEF0; font-weight: 600; }
@@ -148,6 +170,11 @@
         <div class="ov-value">106</div>
         <div class="ov-sub">R$8,68 custo médio</div>
     </div>
+    <div class="ov-item">
+        <div class="ov-label">Leads (Site)</div>
+        <div class="ov-value">6</div>
+        <div class="ov-sub">R$20,89 custo médio</div>
+    </div>
     <div class="ov-item ov-teal">
         <div class="ov-label">Visitas ao Perfil</div>
         <div class="ov-value">115</div>
@@ -165,7 +192,7 @@
 
 <div class="content">
 
-    <div class="note-box"><b>Sobre este cliente:</b> conta Meta Ads ("Giovane Santiago") confirmada em 2026-11-26 como o Dr. Geovane Santiago, cliente Syncare (Arrive) — nome das campanhas usa "DRGEOVANE". Sem Google Ads rodando neste período. CTR calculado por cliques no link (não CTR "todos os cliques"), pra bater com o padrão do Gerenciador de Anúncios. Duas campanhas novas de captação pelo site ("Depoimentos - ADV+" e "Depoimentos - Contato") começaram a rodar depois do dia 18/11, por isso aparecem aqui pela primeira vez.</div>
+    <div class="note-box"><b>Sobre este cliente:</b> conta Meta Ads ("Giovane Santiago") confirmada em 2026-11-26 como o Dr. Geovane Santiago, cliente Syncare (Arrive) — nome das campanhas usa "DRGEOVANE". Sem Google Ads rodando neste período. CTR calculado por cliques no link (não CTR "todos os cliques"), pra bater com o padrão do Gerenciador de Anúncios. <b>Sobre os leads do site:</b> o pixel da Meta captou só 3 conversões do evento "Contato" na campanha de mesmo nome, mas o Erik confirmou 6 leads reais vindos do site no mês — provável gap de atribuição (lead que chega por outro caminho, ex. ligação direta do número exibido na página, não é capturado pelo pixel). As duas campanhas de site ("Depoimentos - ADV+" e "Depoimentos - Contato") começaram a rodar depois do dia 18/11, por isso aparecem aqui pela primeira vez. As campanhas antigas [VFLOW] estão agrupadas no final — são a estrutura legada do cliente, hoje todas pausadas ou com gasto residual.</div>
 
     <div class="section-header">
         <h3>Performance — Meta Ads</h3>
@@ -178,7 +205,7 @@
         <div class="camp-header">
             <div>
                 <div class="camp-title">[Leads] [WPP] - Aquisição de pacientes - ADV+</div>
-                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;·&nbsp; 9 criativos com veiculação</div>
             </div>
             <div class="camp-badges">
                 <div class="badge badge-active">Ativa</div>
@@ -223,118 +250,60 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- CAMPANHA C36 -->
-    <div class="campaign-card">
-        <div class="camp-header">
-            <div>
-                <div class="camp-title">[VFLOW] [DRGEOVANE] [C36] [CBO] [LEAD] [ZAP] [AMPLO]</div>
-                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp</div>
-            </div>
-            <div class="camp-badges">
-                <div class="badge badge-paused">Pausada</div>
-            </div>
-        </div>
-        <div class="metrics-grid">
-            <div class="met-col">
-                <div class="met-col-title">Investimento</div>
-                <div class="met-item">
-                    <div class="met-label">Valor Investido</div>
-                    <div class="met-value lg purple">R$ 135,62</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">CPM · Cliques no Link</div>
-                    <div class="met-value sm">R$ 13,56 &nbsp;·&nbsp; 51 cliques</div>
-                </div>
-            </div>
-            <div class="met-col">
-                <div class="met-col-title">Alcance e Impressões</div>
-                <div class="met-item">
-                    <div class="met-label">Impressões</div>
-                    <div class="met-value lg">9.999</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">Alcance</div>
-                    <div class="met-value">6.799</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">CTR (link)</div>
-                    <div class="met-value sm">0,51%</div>
-                </div>
-            </div>
-            <div class="met-col">
-                <div class="met-col-title">Resultados</div>
-                <div class="met-item">
-                    <div class="met-label">Conversas Geradas</div>
-                    <div class="met-value lg orange">8</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">Custo por Conversa</div>
-                    <div class="met-value orange">R$ 16,95</div>
-                </div>
-            </div>
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conversa</th><th>Cliques (link)</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfZ8qz5gWO4/" target="_blank">AD08 — Nervo ciático inflamado</a> <span class="chip chip-vol">Mais Conversas</span></td>
+                        <td>R$ 252,25</td><td class="green">31</td><td class="orange">R$ 8,14</td><td>90</td><td>25.296</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfZ8qwiAuwL/" target="_blank">AD07 — Você sente dor na coluna todos os dias?</a></td>
+                        <td>R$ 114,85</td><td class="green">14</td><td class="orange">R$ 8,20</td><td>43</td><td>9.545</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfZ8q5IAjz2/" target="_blank">AD06 — A dor da Hérnia de Disco não afeta só a coluna</a></td>
+                        <td>R$ 30,12</td><td class="green">4</td><td class="green">R$ 7,53</td><td>9</td><td>3.040</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfZ8q6lgiSK/" target="_blank">AD01 — O maior erro é esperar sua dor piorar</a></td>
+                        <td>R$ 30,66</td><td class="green">4</td><td class="orange">R$ 7,67</td><td>7</td><td>2.152</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfZ8qvAAE6d/" target="_blank">AD09 — O que a hérnia de disco está roubando de você?</a></td>
+                        <td>R$ 18,33</td><td class="green">2</td><td class="orange">R$ 9,17</td><td>4</td><td>1.460</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfZ8q8hgEn5/" target="_blank">AD05 — Seu corpo não foi feito pra tomar remédio</a> <span class="chip chip-best">Melhor Custo</span></td>
+                        <td>R$ 4,32</td><td class="green">1</td><td class="green">R$ 4,32</td><td>2</td><td>323</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfZ8q59Alld/" target="_blank">AD02 — Dor ao ficar sentado</a></td>
+                        <td>R$ 10,19</td><td class="green">1</td><td class="orange">R$ 10,19</td><td>2</td><td>907</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DfZ8q-dg5M3/" target="_blank">AD03 — Você sabia que a Hérnia de Disco</a></td>
+                        <td class="muted">R$ 6,42</td><td class="muted">—</td><td class="muted">—</td><td class="muted">1</td><td class="muted">622</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DfZ8q-AgF9C/" target="_blank">AD04 — Você tem dificuldade pra amarrar o tênis</a></td>
+                        <td class="muted">R$ 4,18</td><td class="muted">—</td><td class="muted">—</td><td class="muted">1</td><td class="muted">440</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
-    <!-- CAMPANHA C40 -->
-    <div class="campaign-card">
-        <div class="camp-header">
-            <div>
-                <div class="camp-title">[VFLOW] [DRGEOVANE] [C40] [CBO] [LEAD] [ZAP] [AMPLO]</div>
-                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp</div>
-            </div>
-            <div class="camp-badges">
-                <div class="badge badge-paused">Pausada</div>
-            </div>
-        </div>
-        <div class="metrics-grid">
-            <div class="met-col">
-                <div class="met-col-title">Investimento</div>
-                <div class="met-item">
-                    <div class="met-label">Valor Investido</div>
-                    <div class="met-value lg purple">R$ 87,85</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">CPM · Cliques no Link</div>
-                    <div class="met-value sm">R$ 10,40 &nbsp;·&nbsp; 63 cliques</div>
-                </div>
-            </div>
-            <div class="met-col">
-                <div class="met-col-title">Alcance e Impressões</div>
-                <div class="met-item">
-                    <div class="met-label">Impressões</div>
-                    <div class="met-value lg">8.449</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">Alcance</div>
-                    <div class="met-value">5.673</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">CTR (link)</div>
-                    <div class="met-value sm">0,75%</div>
-                </div>
-            </div>
-            <div class="met-col">
-                <div class="met-col-title">Resultados</div>
-                <div class="met-item">
-                    <div class="met-label">Conversas Geradas</div>
-                    <div class="met-value lg orange">9</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">Custo por Conversa</div>
-                    <div class="met-value orange">R$ 9,76</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- CAMPANHA DEPOIMENTOS -->
+    <!-- CAMPANHA DEPOIMENTOS WPP -->
     <div class="campaign-card">
         <div class="camp-header">
             <div>
                 <div class="camp-title">[Leads] [WPP] - Depoimentos - ADV+</div>
-                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;·&nbsp; 4 criativos com veiculação</div>
             </div>
             <div class="camp-badges">
                 <div class="badge badge-active">Ativa</div>
@@ -379,6 +348,391 @@
                 </div>
             </div>
         </div>
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conversa</th><th>Cliques (link)</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfzpyIkAMom/" target="_blank">AD03 — Douglas hérnia L4-L5</a> <span class="chip chip-vol">Mais Conversas</span></td>
+                        <td>R$ 116,58</td><td class="green">16</td><td class="orange">R$ 7,29</td><td>34</td><td>13.522</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfzpvWUA4r8/" target="_blank">AD02 — Juliana não conseguia andar</a> <span class="chip chip-best">Melhor Custo</span></td>
+                        <td>R$ 31,71</td><td class="green">7</td><td class="green">R$ 4,53</td><td>13</td><td>1.831</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Df3BuoQAAaO/" target="_blank">AD04 — Leandro nervo ciático</a></td>
+                        <td>R$ 22,30</td><td class="green">4</td><td class="green">R$ 5,58</td><td>8</td><td>2.292</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dfzpt6dgdNU/" target="_blank">AD01 — Leo chegou travado na lombar</a></td>
+                        <td>R$ 54,76</td><td class="green">5</td><td class="orange">R$ 10,95</td><td>19</td><td>7.997</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAMPANHA DEPOIMENTOS SITE - CONTATO -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[Leads] [SITE] - Depoimentos - Contato</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversões no site (pixel "Contato") &nbsp;·&nbsp; Nova desde 18/11 &nbsp;·&nbsp; 4 criativos com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-active">Ativa</div>
+            </div>
+        </div>
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 100,41</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM · Cliques no Link</div>
+                    <div class="met-value sm">R$ 23,44 &nbsp;·&nbsp; 295 cliques</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">4.283</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">3.046</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR (link)</div>
+                    <div class="met-value sm">6,89%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados</div>
+                <div class="met-item">
+                    <div class="met-label">Leads Reais (confirmado pelo Erik)</div>
+                    <div class="met-value lg orange">6</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Custo por Lead (real)</div>
+                    <div class="met-value orange">R$ 16,74</div>
+                </div>
+            </div>
+        </div>
+        <div class="note-box inline"><b>Sobre a atribuição:</b> o pixel só captou 3 conversões do evento "Contato" (todas no criativo AD03), mas o total real confirmado é 6 leads — os outros 3 provavelmente vieram por um caminho que o pixel não rastreia (ex. ligação direta pelo número exibido na página). A tabela abaixo mostra o que o pixel atribuiu por criativo.</div>
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo (atribuição do pixel)</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Contatos (pixel)</th><th>Custo / Contato</th><th>Cliques (link)</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgF6VmmAEag/" target="_blank">AD03 — Douglas hérnia L4-L5</a> <span class="chip chip-vol">Único com conversão no pixel</span></td>
+                        <td>R$ 76,00</td><td class="green">3</td><td class="orange">R$ 25,33</td><td>232</td><td>2.985</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgF6XhwAd_r/" target="_blank">AD01 — Leo chegou travado na lombar</a></td>
+                        <td class="muted">R$ 7,32</td><td class="muted">—</td><td class="muted">—</td><td class="muted">25</td><td class="muted">620</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgF6XPXA64t/" target="_blank">AD02 — Juliana não conseguia andar</a></td>
+                        <td class="muted">R$ 8,32</td><td class="muted">—</td><td class="muted">—</td><td class="muted">19</td><td class="muted">298</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgF6WTBArWC/" target="_blank">AD04 — Leandro nervo ciático</a></td>
+                        <td class="muted">R$ 8,77</td><td class="muted">—</td><td class="muted">—</td><td class="muted">19</td><td class="muted">380</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAMPANHA DEPOIMENTOS SITE - ADV+ -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[Leads] [SITE] - Depoimentos - ADV+</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Leads (Advantage+, resultado misto) &nbsp;·&nbsp; Nova desde 18/11 &nbsp;·&nbsp; 4 criativos com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-paused">Pausada</div>
+            </div>
+        </div>
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 24,93</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM · Cliques no Link</div>
+                    <div class="met-value sm">R$ 53,04 &nbsp;·&nbsp; 57 cliques</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">470</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">415</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR (link)</div>
+                    <div class="met-value sm">12,13%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados</div>
+                <div class="met-item">
+                    <div class="met-label">Visualizações da LP</div>
+                    <div class="met-value lg teal">35</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Resultado</div>
+                    <div class="met-value sm">Misto (Advantage+) — volume baixo, CPM alto</div>
+                </div>
+            </div>
+        </div>
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Visualiz. LP</th><th>Custo / Visualiz.</th><th>Cliques (link)</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgF6XhwAd_r/" target="_blank">AD01 — Leo chegou travado na lombar</a> <span class="chip chip-vol">Mais Visualizações</span></td>
+                        <td>R$ 15,20</td><td class="teal">18</td><td class="orange">R$ 0,84</td><td>30</td><td>136</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgF6WTBArWC/" target="_blank">AD04 — Leandro nervo ciático</a></td>
+                        <td>R$ 3,09</td><td class="teal">5</td><td class="orange">R$ 0,62</td><td>6</td><td>38</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgF6VmmAEag/" target="_blank">AD03 — Douglas hérnia L4-L5</a></td>
+                        <td>R$ 4,78</td><td class="teal">6</td><td class="orange">R$ 0,80</td><td>13</td><td>261</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgF6XPXA64t/" target="_blank">AD02 — Juliana não conseguia andar</a> <span class="chip chip-best">Melhor Custo</span></td>
+                        <td>R$ 1,86</td><td class="teal">6</td><td class="green">R$ 0,31</td><td>8</td><td>35</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-header" style="margin-top: 32px;">
+        <h3>Estrutura Legada — Campanhas [VFLOW]</h3>
+        <div class="badge badge-off">Todas pausadas ou com gasto residual</div>
+        <div class="section-line"></div>
+    </div>
+
+    <!-- CAMPANHA C36 -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[VFLOW] [DRGEOVANE] [C36] [CBO] [LEAD] [ZAP] [AMPLO]</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;·&nbsp; 9 criativos com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-paused">Pausada</div>
+            </div>
+        </div>
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 135,62</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM · Cliques no Link</div>
+                    <div class="met-value sm">R$ 13,56 &nbsp;·&nbsp; 51 cliques</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">9.999</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">6.799</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR (link)</div>
+                    <div class="met-value sm">0,51%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados</div>
+                <div class="met-item">
+                    <div class="met-label">Conversas Geradas</div>
+                    <div class="met-value lg orange">8</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Custo por Conversa</div>
+                    <div class="met-value orange">R$ 16,95</div>
+                </div>
+            </div>
+        </div>
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conversa</th><th>Cliques (link)</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeXBppBAzR6/" target="_blank">ad31</a> <span class="chip chip-vol">Mais Conversas</span></td>
+                        <td>R$ 70,52</td><td class="green">4</td><td class="orange">R$ 17,63</td><td>34</td><td>5.382</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DcU4LDvAqCQ/" target="_blank">ad08</a> <span class="chip chip-best">Melhor Custo</span></td>
+                        <td>R$ 1,03</td><td class="green">1</td><td class="green">R$ 1,03</td><td>1</td><td>88</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DcU4LJZAq59/" target="_blank">ad06</a></td>
+                        <td>R$ 11,23</td><td class="green">2</td><td class="orange">R$ 5,62</td><td>5</td><td>702</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DcU4KxiAjA7/" target="_blank">ad07</a></td>
+                        <td>R$ 4,71</td><td class="green">1</td><td class="orange">R$ 4,71</td><td>4</td><td>366</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DeXBp0Yg3kX/" target="_blank">ad30</a></td>
+                        <td class="muted">R$ 39,44</td><td class="muted">—</td><td class="muted">—</td><td class="muted">6</td><td class="muted">2.797</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DeXBm4uAunK/" target="_blank">ad32</a></td>
+                        <td class="muted">R$ 4,79</td><td class="muted">—</td><td class="muted">—</td><td class="muted">1</td><td class="muted">308</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DcU4LAwAhk8/" target="_blank">ad09</a></td>
+                        <td class="muted">R$ 1,96</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">159</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DcU4KwFAkXP/" target="_blank">ad10</a></td>
+                        <td class="muted">R$ 1,48</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">145</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DcU4LG8gtvb/" target="_blank">ad11</a></td>
+                        <td class="muted">R$ 0,46</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">52</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAMPANHA C40 -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[VFLOW] [DRGEOVANE] [C40] [CBO] [LEAD] [ZAP] [AMPLO]</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;·&nbsp; 9 criativos com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-paused">Pausada</div>
+            </div>
+        </div>
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 87,85</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM · Cliques no Link</div>
+                    <div class="met-value sm">R$ 10,40 &nbsp;·&nbsp; 63 cliques</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">8.449</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">5.673</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR (link)</div>
+                    <div class="met-value sm">0,75%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados</div>
+                <div class="met-item">
+                    <div class="met-label">Conversas Geradas</div>
+                    <div class="met-value lg orange">9</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Custo por Conversa</div>
+                    <div class="met-value orange">R$ 9,76</div>
+                </div>
+            </div>
+        </div>
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conversa</th><th>Cliques (link)</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeXBppBAzR6/" target="_blank">ad31</a> <span class="chip chip-vol">Mais Conversas</span></td>
+                        <td>R$ 58,07</td><td class="green">4</td><td class="orange">R$ 14,52</td><td>40</td><td>5.744</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DcU4LDvAqCQ/" target="_blank">ad08</a> <span class="chip chip-best">Melhor Custo</span></td>
+                        <td>R$ 1,44</td><td class="green">1</td><td class="green">R$ 1,44</td><td>1</td><td>148</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeXBm4uAunK/" target="_blank">ad32</a></td>
+                        <td>R$ 6,06</td><td class="green">2</td><td class="orange">R$ 3,03</td><td>6</td><td>435</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DeXBp0Yg3kX/" target="_blank">ad30</a></td>
+                        <td class="muted">R$ 18,75</td><td class="muted">2</td><td class="muted">R$ 9,38</td><td class="muted">16</td><td class="muted">1.676</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DcU4LJZAq59/" target="_blank">ad06</a></td>
+                        <td class="muted">R$ 1,53</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">199</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DcU4KxiAjA7/" target="_blank">ad07</a></td>
+                        <td class="muted">R$ 0,83</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">126</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DcU4LAwAhk8/" target="_blank">ad09</a></td>
+                        <td class="muted">R$ 0,34</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">35</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DcU4KwFAkXP/" target="_blank">ad10</a></td>
+                        <td class="muted">R$ 0,72</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">74</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DcU4LG8gtvb/" target="_blank">ad11</a></td>
+                        <td class="muted">R$ 0,11</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">12</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <!-- CAMPANHA C37 - TRAFEGO IG -->
@@ -386,7 +740,7 @@
         <div class="camp-header">
             <div>
                 <div class="camp-title">[VFLOW] [DRGEOVANE] [C37] [CBO] [TRÁFEGO] [IG] [AMPLO]</div>
-                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Visitas ao Perfil do Instagram</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Visitas ao Perfil do Instagram &nbsp;·&nbsp; 3 criativos com veiculação</div>
             </div>
             <div class="camp-badges">
                 <div class="badge badge-paused">Pausada</div>
@@ -431,109 +785,28 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- CAMPANHA DEPOIMENTOS SITE - CONTATO -->
-    <div class="campaign-card">
-        <div class="camp-header">
-            <div>
-                <div class="camp-title">[Leads] [SITE] - Depoimentos - Contato</div>
-                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversões no site (pixel "Contato") &nbsp;·&nbsp; Nova desde 18/11</div>
-            </div>
-            <div class="camp-badges">
-                <div class="badge badge-active">Ativa</div>
-            </div>
-        </div>
-        <div class="metrics-grid">
-            <div class="met-col">
-                <div class="met-col-title">Investimento</div>
-                <div class="met-item">
-                    <div class="met-label">Valor Investido</div>
-                    <div class="met-value lg purple">R$ 100,41</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">CPM · Cliques no Link</div>
-                    <div class="met-value sm">R$ 23,44 &nbsp;·&nbsp; 295 cliques</div>
-                </div>
-            </div>
-            <div class="met-col">
-                <div class="met-col-title">Alcance e Impressões</div>
-                <div class="met-item">
-                    <div class="met-label">Impressões</div>
-                    <div class="met-value lg">4.283</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">Alcance</div>
-                    <div class="met-value">3.046</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">CTR (link)</div>
-                    <div class="met-value sm">6,89%</div>
-                </div>
-            </div>
-            <div class="met-col">
-                <div class="met-col-title">Resultados</div>
-                <div class="met-item">
-                    <div class="met-label">Conversões (Contato)</div>
-                    <div class="met-value lg orange">3</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">Custo por Conversão</div>
-                    <div class="met-value orange">R$ 33,47</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- CAMPANHA DEPOIMENTOS SITE - ADV+ -->
-    <div class="campaign-card">
-        <div class="camp-header">
-            <div>
-                <div class="camp-title">[Leads] [SITE] - Depoimentos - ADV+</div>
-                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Leads (Advantage+, resultado misto) &nbsp;·&nbsp; Nova desde 18/11</div>
-            </div>
-            <div class="camp-badges">
-                <div class="badge badge-paused">Pausada</div>
-            </div>
-        </div>
-        <div class="metrics-grid">
-            <div class="met-col">
-                <div class="met-col-title">Investimento</div>
-                <div class="met-item">
-                    <div class="met-label">Valor Investido</div>
-                    <div class="met-value lg purple">R$ 24,93</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">CPM · Cliques no Link</div>
-                    <div class="met-value sm">R$ 53,04 &nbsp;·&nbsp; 57 cliques</div>
-                </div>
-            </div>
-            <div class="met-col">
-                <div class="met-col-title">Alcance e Impressões</div>
-                <div class="met-item">
-                    <div class="met-label">Impressões</div>
-                    <div class="met-value lg">470</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">Alcance</div>
-                    <div class="met-value">415</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">CTR (link)</div>
-                    <div class="met-value sm">12,13%</div>
-                </div>
-            </div>
-            <div class="met-col">
-                <div class="met-col-title">Resultados</div>
-                <div class="met-item">
-                    <div class="met-label">Visualizações da LP</div>
-                    <div class="met-value lg teal">35</div>
-                </div>
-                <div class="met-item">
-                    <div class="met-label">Resultado</div>
-                    <div class="met-value sm">Misto (Advantage+) — ainda rodando pouco, CPM alto por volume baixo</div>
-                </div>
-            </div>
+        <div class="note-box inline"><b>Sobre a tabela abaixo:</b> a Graph API não quebra "Visitas ao Perfil" por criativo (só no nível de campanha) — por isso a tabela mostra cliques no link e CTR, não visitas, por anúncio.</div>
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Cliques (link)</th><th>CTR (link)</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeMJK30gAjK/" target="_blank">ad01 — nervo ciático inflamado</a> <span class="chip chip-vol">Maior volume</span></td>
+                        <td>R$ 18,33</td><td>116</td><td class="green">5,68%</td><td>2.041</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DeW58HQgBCY/" target="_blank">ad02 — hérnia</a></td>
+                        <td class="muted">R$ 0,90</td><td class="muted">2</td><td class="muted">1,05%</td><td class="muted">190</td>
+                    </tr>
+                    <tr class="muted">
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DXKi48fAJ6a/" target="_blank">ad00 — hérnia</a></td>
+                        <td class="muted">R$ 0,09</td><td class="muted">0</td><td class="muted">0,00%</td><td class="muted">12</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
