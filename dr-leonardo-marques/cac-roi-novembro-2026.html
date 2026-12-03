@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAC e ROAS — Dr. Leonardo Marques | Novembro 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #101012;
+            --card: #18181B;
+            --purple-light: #A1A1AA;
+            --teal: #94A3B8;
+            --green: #4ADE80;
+            --orange: #FB923C;
+            --red: #F87171;
+            --text: #F1F0FF;
+            --text-muted: #8E8E96;
+            --border: #27272A;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            min-width: 900px;
+        }
+        .header {
+            background: linear-gradient(135deg, #151517 0%, #1D1D20 40%, #151517 100%);
+            padding: 24px 56px;
+            display: flex; align-items: center; gap: 20px;
+            border-bottom: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .header::after {
+            content: ''; position: absolute; top: -60px; right: -60px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(139,127,214,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .avatar {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: linear-gradient(135deg, #8B7FD6, var(--teal));
+            box-shadow: 0 0 0 4px rgba(139,127,214,0.2);
+        }
+        .header-text h1 { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .header-text h2 { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+        .period-tag {
+            display: inline-block; margin-top: 6px;
+            font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+            background: rgba(139,127,214,0.2); color: #B8AEF0;
+            border: 1px solid rgba(139,127,214,0.3);
+        }
+        .overview {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);
+        }
+        .ov-item { background: var(--card); padding: 24px 24px; }
+        .ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+        .ov-value { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .ov-purple .ov-value { color: #B8AEF0; }
+        .ov-green .ov-value  { color: var(--green); }
+        .ov-orange .ov-value { color: var(--orange); }
+        .content { padding: 40px 56px 56px; }
+        .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .section-header h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; padding: 24px 28px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+        td { font-size: 14px; padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); }
+        tr:last-child td { border-bottom: none; }
+        td.bold { font-weight: 700; }
+        td.green { color: var(--green); font-weight: 700; }
+        td.orange { color: var(--orange); font-weight: 700; }
+        td.red { color: var(--red); font-weight: 700; }
+        td.purple { color: #B8AEF0; font-weight: 700; }
+        td.muted { color: var(--text-muted); }
+        .note-box { margin: 0 0 20px; padding: 14px 18px; background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.25); border-radius: 10px; font-size: 13px; color: var(--text-muted); }
+        .note-box b { color: var(--teal); }
+        .note-box.warn { background: rgba(251,146,60,0.06); border-color: rgba(251,146,60,0.25); }
+        .note-box.warn b { color: var(--orange); }
+        .footer { text-align: center; padding: 28px 56px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+        .footer span { color: #B8AEF0; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="avatar"></div>
+    <div class="header-text">
+        <h1>Dr. Leonardo Marques</h1>
+        <h2>CAC e ROAS — Só Fechamentos Vindos de Anúncios Meta</h2>
+        <div class="period-tag">Novembro 2026 · MKBZ</div>
+    </div>
+</div>
+
+<div class="overview">
+    <div class="ov-item ov-purple">
+        <div class="ov-label">Investimento (Meta Ads)</div>
+        <div class="ov-value">R$ 1.916,94</div>
+    </div>
+    <div class="ov-item ov-green">
+        <div class="ov-label">Faturamento Atribuído (IG + FB)</div>
+        <div class="ov-value">R$ 8.060,00</div>
+        <div class="ov-sub">de R$ 22.329,00 totais no mês</div>
+    </div>
+    <div class="ov-item ov-orange">
+        <div class="ov-label">ROAS (Meta)</div>
+        <div class="ov-value">4,20x</div>
+        <div class="ov-sub">R$ 4,20 em faturamento por R$1 investido</div>
+    </div>
+    <div class="ov-item">
+        <div class="ov-label">CAC por Plano Fechado</div>
+        <div class="ov-value">R$ 479,24</div>
+    </div>
+</div>
+
+<div class="content">
+
+    <div class="note-box warn"><b>Essa é a conta certa:</b> o faturamento total do mês foi R$22.329, mas quase metade (48%) veio de indicação de paciente — canal orgânico, sem relação com o anúncio. Usar o faturamento total contra o investimento de Meta infla o ROAS artificialmente. Aqui, só entram os <b>4 fechamentos atribuídos a Instagram e Facebook</b> (os 2 canais de anúncio), somando R$8.060 — é essa a comparação válida contra o investimento de Meta Ads.</div>
+
+    <div class="section-header">
+        <h3>Funil — Só Contatos Vindos de Anúncio (IG + FB)</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Origem</th><th>Contatos</th><th>Agendamentos</th><th>Planos Fechados</th><th>Faturamento</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">Instagram</td><td>26</td><td>5</td><td>3</td><td class="green">R$ 6.440,00</td>
+                </tr>
+                <tr>
+                    <td class="bold">Facebook</td><td>42</td><td>3</td><td>1</td><td class="orange">R$ 1.620,00</td>
+                </tr>
+                <tr>
+                    <td class="bold">Total (anúncio Meta)</td><td class="bold">68</td><td class="bold">8</td><td class="bold">4</td><td class="bold green">R$ 8.060,00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-header">
+        <h3>CAC e ROAS — Atribuído a Meta Ads</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Métrica</th><th>Cálculo</th><th>Resultado</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">ROAS</td><td>R$ 8.060,00 ÷ R$ 1.916,94</td><td class="green">4,20x</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por contato</td><td>R$ 1.916,94 ÷ 68</td><td>R$ 28,19</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por agendamento</td><td>R$ 1.916,94 ÷ 8</td><td class="orange">R$ 239,62</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por plano fechado</td><td>R$ 1.916,94 ÷ 4</td><td class="orange">R$ 479,24</td>
+                </tr>
+                <tr>
+                    <td class="bold">Ticket médio por plano (via Meta)</td><td>R$ 8.060,00 ÷ 4</td><td class="purple">R$ 2.015,00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-header">
+        <h3>CAC por Plataforma (Facebook vs. Instagram)</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Plataforma</th><th>Investido</th><th>Contatos</th><th>CAC/Contato</th><th>Planos</th><th>CAC/Plano</th><th>Faturamento</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">Instagram</td><td>R$ 1.017,02</td><td>26</td><td class="green">R$ 39,12</td><td>3</td><td class="green">R$ 339,01</td><td class="green">R$ 6.440,00</td>
+                </tr>
+                <tr>
+                    <td class="bold">Facebook</td><td>R$ 899,91</td><td>42</td><td class="red">R$ 21,43</td><td>1</td><td class="red">R$ 899,91</td><td class="orange">R$ 1.620,00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="note-box warn"><b>Confirma o que o Erik já tinha notado:</b> o Facebook recebeu quase a mesma verba que o Instagram (R$899,91 vs R$1.017,02) e trouxe mais que o dobro de contatos (42 vs 26) — mas converteu muito menos: 1 plano contra 3. O CAC por plano no Facebook é quase 3x o do Instagram. Vale testar reduzir a verba de Facebook e realocar pra Instagram.</div>
+
+    <div class="section-header">
+        <h3>Contexto — Faturamento Total do Mês (todas as origens)</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Origem</th><th>Contatos</th><th>Planos/Sessões</th><th>Faturamento</th><th>% do Total</th><th>Atribuível a Meta Ads?</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">Indicação de paciente</td><td>13</td><td>6 planos</td><td>R$ 10.719,00</td><td>48,0%</td><td class="muted">Não — orgânico</td>
+                </tr>
+                <tr>
+                    <td class="bold">Instagram</td><td>26</td><td>3 planos</td><td class="green">R$ 6.440,00</td><td>28,8%</td><td class="green">Sim</td>
+                </tr>
+                <tr>
+                    <td class="bold">Outros</td><td>35</td><td>1 plano</td><td>R$ 2.100,00</td><td>9,4%</td><td class="muted">Não — não identificado</td>
+                </tr>
+                <tr>
+                    <td class="bold">Facebook</td><td>42</td><td>1 plano</td><td class="orange">R$ 1.620,00</td><td>7,3%</td><td class="green">Sim</td>
+                </tr>
+                <tr>
+                    <td class="bold">Já foi paciente</td><td>5</td><td>0 planos</td><td>R$ 1.050,00</td><td>4,7%</td><td class="muted">Não — base própria</td>
+                </tr>
+                <tr>
+                    <td class="bold">Indicação de profissional</td><td>1</td><td>2 sessões (parceria)</td><td>R$ 400,00</td><td>1,8%</td><td class="muted">Não — parceria</td>
+                </tr>
+                <tr class="muted">
+                    <td class="muted">Google (orgânico/GMB)</td><td class="muted">1</td><td class="muted">—</td><td class="muted">R$ 0,00</td><td class="muted">0,0%</td><td class="muted">Não — não é Google Ads</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="note-box">Só as linhas marcadas "Sim" (Instagram + Facebook, R$8.060 no total) entram no cálculo de ROAS/CAC acima. O restante (R$14.269, 64% do faturamento) vem de canais orgânicos ou não rastreáveis — não deve ser contado como retorno do investimento em Meta Ads.</div>
+
+</div>
+
+<div class="footer">
+    Relatório gerado por <span>Arrive In Digital</span> &nbsp;·&nbsp; Período: Novembro 2026 &nbsp;·&nbsp; CAC/ROAS com investimento real de Meta Ads + só fechamentos atribuídos a Instagram/Facebook
+</div>
+
+</body>
+</html>
