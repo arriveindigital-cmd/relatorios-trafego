@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Tráfego — Dr. Leonardo Marques</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    @page { size: A4; margin: 12mm 0; }
+
+    html { background: #E8E5E0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: #F7F6F4;
+      color: #181818;
+      -webkit-font-smoothing: antialiased;
+      width: 210mm;
+      margin: 0 auto;
+      padding: 36px 44px 48px;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid #181818;
+      margin-bottom: 28px;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 11px;
+      color: #ABABAB;
+      line-height: 1.7;
+    }
+
+    /* ── Section ── */
+    .section { margin-bottom: 24px; }
+
+    .section-title {
+      font-size: 9px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #C0BCB5;
+      margin-bottom: 10px;
+    }
+
+    /* ── KPIs ── */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .kpi {
+      background: #fff;
+      padding: 14px 16px;
+      border-radius: 3px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: #C0BCB5;
+      letter-spacing: 0.03em;
+      margin-bottom: 7px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .kpi-sub {
+      font-size: 10px;
+      color: #D4D0CA;
+      margin-top: 4px;
+    }
+
+    /* ── Cards ── */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 3px;
+      padding: 18px 20px;
+      position: relative;
+    }
+
+    .card.winner { border-left: 3px solid #2F7A57; }
+    .card.brand { border-left: 3px solid #8B7FD6; }
+
+    .card-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .card-sub {
+      font-size: 10px;
+      color: #C0BCB5;
+      margin-bottom: 16px;
+    }
+
+    .card-metrics { display: flex; }
+    .card-metric { flex: 1; }
+    .card-metric + .card-metric {
+      border-left: 1px solid #F0EDE8;
+      padding-left: 14px;
+    }
+
+    .cm-label {
+      font-size: 9px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #C0BCB5;
+      margin-bottom: 5px;
+    }
+
+    .cm-value {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .cm-value.good { color: #2F7A57; }
+    .cm-value.brand { color: #8B7FD6; }
+
+    .card-metrics-row2 {
+      display: flex;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #F0EDE8;
+    }
+
+    .card-metrics-row2 .card-metric .cm-value { font-size: 14px; }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #2F7A57;
+      background: #EBF5EF;
+      border-radius: 20px;
+      padding: 3px 9px;
+    }
+
+    .badge.brand { color: #8B7FD6; background: #F1EEFB; }
+
+    /* ── Creatives Table ── */
+    .table-wrap {
+      background: #fff;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .creatives-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .creatives-table thead tr {
+      border-bottom: 1px solid #F0EDE8;
+    }
+
+    .creatives-table th {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #C0BCB5;
+      font-weight: 500;
+      padding: 11px 14px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .creatives-table td {
+      font-size: 11.5px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #F7F6F4;
+      vertical-align: middle;
+    }
+
+    .creatives-table tbody tr:last-child td { border-bottom: none; }
+
+    .creatives-table tbody tr:hover td { background: #FAFAF9; }
+
+    .creatives-table tbody tr.row-top td:first-child {
+      border-left: 3px solid #2F7A57;
+      padding-left: 11px;
+    }
+
+    .creatives-table tbody tr.row-zero td { color: #C0BCB5; }
+
+    .creative-link {
+      color: #181818;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .creative-link:hover { color: #2F7A57; }
+
+    .link-arrow {
+      font-size: 10px;
+      color: #C0BCB5;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .tag-f1  { color: #2F7A57; background: #EBF5EF; }
+    .tag-wpp { color: #6B7280; background: #F3F4F6; }
+    .tag-brand { color: #8B7FD6; background: #F1EEFB; }
+
+    .cpl-good { color: #2F7A57; font-weight: 700; }
+    .cpl-mid  { color: #181818; font-weight: 600; }
+    .cpl-high { color: #B45309; font-weight: 600; }
+
+    td.num { text-align: right; }
+    th.num { text-align: right; }
+
+    /* ── Insight ── */
+    .insight {
+      background: #181818;
+      border-radius: 3px;
+      padding: 24px 28px;
+    }
+
+    .insight-text {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #D8D4CE;
+    }
+
+    .insight-text strong { color: #fff; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #E5E2DC;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #D0CCC6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-title">Relatório de Tráfego Pago</div>
+    <div class="header-meta">
+      <div>Dr. Leonardo Marques</div>
+      <div>Meta Ads &middot; 01&ndash;30 nov &middot; 2026</div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="section">
+    <div class="section-title">Resultados do período — campanhas de performance</div>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Investimento total</div>
+        <div class="kpi-value">R$1.468</div>
+        <div class="kpi-sub">Duas campanhas ativas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Conversas geradas</div>
+        <div class="kpi-value">81</div>
+        <div class="kpi-sub">Via WhatsApp</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Custo por conversa</div>
+        <div class="kpi-value">R$18,12</div>
+        <div class="kpi-sub">Fase 1 + Leads WPP</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Pessoas alcançadas</div>
+        <div class="kpi-value">43.049</div>
+        <div class="kpi-sub">Soma das campanhas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CPM médio</div>
+        <div class="kpi-value">R$11,95</div>
+        <div class="kpi-sub">Custo por mil impressões</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cliques no link</div>
+        <div class="kpi-value">538</div>
+        <div class="kpi-sub">Total do período</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Campanhas -->
+  <div class="section">
+    <div class="section-title">Comparativo de campanhas</div>
+    <div class="cards-3">
+
+      <div class="card winner">
+        <div class="badge">Melhor CPL</div>
+        <div class="card-name">Leads WPP — Novos Criativos</div>
+        <div class="card-sub">8 criativos ativos &middot; ~R$31/dia</div>
+        <div class="card-metrics">
+          <div class="card-metric">
+            <div class="cm-label">Investido</div>
+            <div class="cm-value">R$928,54</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Conversas</div>
+            <div class="cm-value good">58</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Custo / conv.</div>
+            <div class="cm-value good">R$16,01</div>
+          </div>
+        </div>
+        <div class="card-metrics card-metrics-row2">
+          <div class="card-metric">
+            <div class="cm-label">CTR</div>
+            <div class="cm-value">0,41%</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Cliques</div>
+            <div class="cm-value">323</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">CPM</div>
+            <div class="cm-value">R$11,69</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-name">Contatos WhatsApp — Fase 1</div>
+        <div class="card-sub">4 criativos ativos &middot; ~R$18/dia</div>
+        <div class="card-metrics">
+          <div class="card-metric">
+            <div class="cm-label">Investido</div>
+            <div class="cm-value">R$539,59</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Conversas</div>
+            <div class="cm-value">23</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Custo / conv.</div>
+            <div class="cm-value">R$23,46</div>
+          </div>
+        </div>
+        <div class="card-metrics card-metrics-row2">
+          <div class="card-metric">
+            <div class="cm-label">CTR</div>
+            <div class="cm-value">0,50%</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Cliques</div>
+            <div class="cm-value">215</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">CPM</div>
+            <div class="cm-value">R$12,42</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card brand">
+        <div class="badge brand">Branding</div>
+        <div class="card-name">Posts de Branding</div>
+        <div class="card-sub">4 posts impulsionados &middot; ~R$15/dia</div>
+        <div class="card-metrics">
+          <div class="card-metric">
+            <div class="cm-label">Investido</div>
+            <div class="cm-value">R$448,81</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Visitas ao perfil</div>
+            <div class="cm-value brand">1.147</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Custo / visita</div>
+            <div class="cm-value brand">R$0,39</div>
+          </div>
+        </div>
+        <div class="card-metrics card-metrics-row2">
+          <div class="card-metric">
+            <div class="cm-label">CTR</div>
+            <div class="cm-value">3,30%</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Cliques</div>
+            <div class="cm-value">1.182</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">CPM</div>
+            <div class="cm-value">R$12,55</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Criativos de Performance -->
+  <div class="section">
+    <div class="section-title">Criativos de performance — ordenado por CPL (menor = melhor)</div>
+    <div class="table-wrap">
+      <table class="creatives-table">
+        <thead>
+          <tr>
+            <th>Criativo</th>
+            <th>Campanha</th>
+            <th class="num">Invest.</th>
+            <th class="num">Conv.</th>
+            <th class="num">CPL</th>
+            <th class="num">CTR</th>
+            <th class="num">CPM</th>
+            <th class="num">Impressões</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-top">
+            <td><a class="creative-link" href="https://www.instagram.com/p/DYUqBAqjH9b/" target="_blank" rel="noopener">AD04 — Esse é o exame queridinho dos médicos <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-wpp">Leads WPP</span></td>
+            <td class="num">R$73,09</td>
+            <td class="num">6</td>
+            <td class="num cpl-good">R$12,18</td>
+            <td class="num">0,29%</td>
+            <td class="num">R$13,99</td>
+            <td class="num">5.226</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DYUqBPwjNqf/" target="_blank" rel="noopener">AD03 — Você não sente dor na coluna por causa da sua hérnia <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-wpp">Leads WPP</span></td>
+            <td class="num">R$38,15</td>
+            <td class="num">3</td>
+            <td class="num cpl-good">R$12,72</td>
+            <td class="num">0,55%</td>
+            <td class="num">R$29,97</td>
+            <td class="num">1.273</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DdB72q2grt1/" target="_blank" rel="noopener">AD01 — Tipos de Hérnia de Disco <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-wpp">Leads WPP</span></td>
+            <td class="num">R$40,60</td>
+            <td class="num">3</td>
+            <td class="num cpl-good">R$13,53</td>
+            <td class="num">1,87%</td>
+            <td class="num">R$14,35</td>
+            <td class="num">2.830</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DZQiifzjHSY/" target="_blank" rel="noopener">03 — Foto Doutor <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-f1">Fase 1</span></td>
+            <td class="num">R$88,01</td>
+            <td class="num">6</td>
+            <td class="num cpl-good">R$14,67</td>
+            <td class="num">0,63%</td>
+            <td class="num">R$12,02</td>
+            <td class="num">7.321</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DYUqA1DDCqX/" target="_blank" rel="noopener">AD07 — A ressonância mostrou... <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-wpp">Leads WPP</span></td>
+            <td class="num">R$557,76</td>
+            <td class="num">37</td>
+            <td class="num cpl-mid">R$15,07</td>
+            <td class="num">0,29%</td>
+            <td class="num">R$10,22</td>
+            <td class="num">54.574</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DYUp-nZDGSU/" target="_blank" rel="noopener">AD02 — O maior erro de quem tem dor no ciático <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-wpp">Leads WPP</span></td>
+            <td class="num">R$30,82</td>
+            <td class="num">2</td>
+            <td class="num cpl-mid">R$15,41</td>
+            <td class="num">1,08%</td>
+            <td class="num">R$18,42</td>
+            <td class="num">1.673</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DYUqBHaDA5S/" target="_blank" rel="noopener">AD06 — Choquinho... <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-wpp">Leads WPP</span></td>
+            <td class="num">R$95,78</td>
+            <td class="num">6</td>
+            <td class="num cpl-mid">R$15,96</td>
+            <td class="num">0,37%</td>
+            <td class="num">R$15,99</td>
+            <td class="num">5.990</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DZQicHTjAHH/" target="_blank" rel="noopener">02 — Card para Avaré <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-f1">Fase 1</span></td>
+            <td class="num">R$165,38</td>
+            <td class="num">7</td>
+            <td class="num cpl-mid">R$23,63</td>
+            <td class="num">0,56%</td>
+            <td class="num">R$10,70</td>
+            <td class="num">15.460</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DZQidImjJfA/" target="_blank" rel="noopener">01 — Antes e Depois <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-f1">Fase 1</span></td>
+            <td class="num">R$129,84</td>
+            <td class="num">5</td>
+            <td class="num cpl-high">R$25,97</td>
+            <td class="num">0,53%</td>
+            <td class="num">R$14,57</td>
+            <td class="num">8.909</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DZQidQxDBo_/" target="_blank" rel="noopener">04 — Vídeo <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-f1">Fase 1</span></td>
+            <td class="num">R$156,36</td>
+            <td class="num">5</td>
+            <td class="num cpl-high">R$31,27</td>
+            <td class="num">0,31%</td>
+            <td class="num">R$13,30</td>
+            <td class="num">11.750</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DdB73OuANxE/" target="_blank" rel="noopener">AD01 — Ciático Inflamado? <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-wpp">Leads WPP</span></td>
+            <td class="num">R$74,10</td>
+            <td class="num">1</td>
+            <td class="num cpl-high">R$74,10</td>
+            <td class="num">0,73%</td>
+            <td class="num">R$11,56</td>
+            <td class="num">6.412</td>
+          </tr>
+          <tr class="row-zero">
+            <td><a class="creative-link" href="https://www.instagram.com/p/DYUqBB4DGdC/" target="_blank" rel="noopener">AD05 — É por isso que o tratamento pra Hérnia de Disco funciona <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-wpp">Leads WPP</span></td>
+            <td class="num">R$18,24</td>
+            <td class="num">0</td>
+            <td class="num">—</td>
+            <td class="num">0,21%</td>
+            <td class="num">R$12,76</td>
+            <td class="num">1.429</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Criativos de Branding -->
+  <div class="section">
+    <div class="section-title">Criativos de branding — ordenado por custo/visita (menor = melhor)</div>
+    <div class="table-wrap">
+      <table class="creatives-table">
+        <thead>
+          <tr>
+            <th>Criativo</th>
+            <th>Campanha</th>
+            <th class="num">Invest.</th>
+            <th class="num">Visitas</th>
+            <th class="num">Custo/Visita</th>
+            <th class="num">CTR</th>
+            <th class="num">CPM</th>
+            <th class="num">Impressões</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-top">
+            <td><a class="creative-link" href="https://www.instagram.com/p/DVYeSGBDO-k/" target="_blank" rel="noopener">Se você quer evitar que ele... <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-brand">Branding</span></td>
+            <td class="num">R$107,16</td>
+            <td class="num">444</td>
+            <td class="num cpl-good">R$0,24</td>
+            <td class="num">4,20%</td>
+            <td class="num">R$9,80</td>
+            <td class="num">10.932</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DaTBC3VM6fz/" target="_blank" rel="noopener">Tudo que você provavelmente... <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-brand">Branding</span></td>
+            <td class="num">R$107,40</td>
+            <td class="num">282</td>
+            <td class="num cpl-good">R$0,38</td>
+            <td class="num">3,14%</td>
+            <td class="num">R$11,63</td>
+            <td class="num">9.235</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DcbLiWSsT14/" target="_blank" rel="noopener">Ele chegou com dor intensa:... <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-brand">Branding</span></td>
+            <td class="num">R$124,30</td>
+            <td class="num">264</td>
+            <td class="num">R$0,47</td>
+            <td class="num">2,77%</td>
+            <td class="num">R$12,55</td>
+            <td class="num">9.906</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DUl6-30jMwb/" target="_blank" rel="noopener">Nem toda alteração que aparece... <span class="link-arrow">↗</span></a></td>
+            <td><span class="tag tag-brand">Branding</span></td>
+            <td class="num">R$109,95</td>
+            <td class="num">157</td>
+            <td class="num">R$0,70</td>
+            <td class="num">2,79%</td>
+            <td class="num">R$19,27</td>
+            <td class="num">5.706</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Análise -->
+  <div class="section">
+    <div class="section-title">Análise do período</div>
+    <div class="insight">
+      <div class="insight-text">
+        Novembro fechou com <strong>81 conversas</strong> nas duas campanhas de performance, ao custo médio de R$18,12. Houve inversão em relação aos meses anteriores: <strong>Leads WPP</strong> agora é a campanha mais eficiente — R$16,01 por conversa contra R$23,46 da Fase 1. Dentro da Leads WPP, o <strong>AD04 Esse é o exame queridinho</strong> foi o mais barato (R$12,18), mas o <strong>AD07 A ressonância mostrou</strong> é quem sustenta o volume — R$15,07 de CPL com 37 conversas, 60% de todo o investimento da campanha. O <strong>AD01 Ciático Inflamado?</strong> ficou caro (R$74,10, só 1 conversa) e o <strong>AD05 É por isso que o tratamento</strong> não converteu nenhuma vez com R$18,24 investidos — ambos candidatos a pausa ou ajuste de criativo. Na Fase 1, a <strong>Foto Doutor</strong> é a mais eficiente (R$14,67) mesmo com o menor investimento da campanha; o <strong>Vídeo</strong> é o mais caro (R$31,27) e vem perdendo força. Os <strong>4 posts de Branding</strong> trouxeram 1.147 visitas ao perfil a R$0,39 em média — destaque para <strong>Se você quer evitar que ele</strong>, R$0,24/visita e o maior CTR do relatório (4,20%). Prioridade: realocar orçamento da Fase 1 pra Leads WPP (especialmente AD04 e AD07), decidir o destino do AD01/AD05, e manter o ritmo do post "Se você quer evitar que ele" no Branding.
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Dr. Leonardo Marques &middot; Meta Ads &middot; 01&ndash;30 nov 2026</span>
+    <span>Gerado em dezembro de 2026</span>
+  </div>
+
+</body>
+</html>
