@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAC e ROI — Dr. Geovane Santiago | Novembro 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #101012;
+            --card: #18181B;
+            --purple-light: #A1A1AA;
+            --teal: #94A3B8;
+            --green: #4ADE80;
+            --orange: #FB923C;
+            --text: #F1F0FF;
+            --text-muted: #8E8E96;
+            --border: #27272A;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            min-width: 900px;
+        }
+        .header {
+            background: linear-gradient(135deg, #151517 0%, #1D1D20 40%, #151517 100%);
+            padding: 24px 56px;
+            display: flex; align-items: center; gap: 20px;
+            border-bottom: 1px solid var(--border);
+            position: relative; overflow: hidden;
+        }
+        .header::after {
+            content: ''; position: absolute; top: -60px; right: -60px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(139,127,214,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .avatar {
+            width: 52px; height: 52px; border-radius: 50%;
+            background: linear-gradient(135deg, #8B7FD6, var(--teal));
+            box-shadow: 0 0 0 4px rgba(139,127,214,0.2);
+        }
+        .header-text h1 { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .header-text h2 { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+        .period-tag {
+            display: inline-block; margin-top: 6px;
+            font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+            background: rgba(139,127,214,0.2); color: #B8AEF0;
+            border: 1px solid rgba(139,127,214,0.3);
+        }
+        .overview {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);
+        }
+        .ov-item { background: var(--card); padding: 24px 28px; }
+        .ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+        .ov-value { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .ov-purple .ov-value { color: #B8AEF0; }
+        .ov-green .ov-value  { color: var(--green); }
+        .ov-orange .ov-value { color: var(--orange); }
+        .content { padding: 40px 56px 56px; }
+        .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .section-header h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; padding: 24px 28px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+        td { font-size: 14px; padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); }
+        tr:last-child td { border-bottom: none; }
+        td.bold { font-weight: 700; }
+        td.green { color: var(--green); font-weight: 700; }
+        td.orange { color: var(--orange); font-weight: 700; }
+        td.purple { color: #B8AEF0; font-weight: 700; }
+        .note-box { margin: 0 0 20px; padding: 14px 18px; background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.25); border-radius: 10px; font-size: 13px; color: var(--text-muted); }
+        .note-box b { color: var(--teal); }
+        .note-box.warn { background: rgba(251,146,60,0.06); border-color: rgba(251,146,60,0.25); }
+        .note-box.warn b { color: var(--orange); }
+        .footer { text-align: center; padding: 28px 56px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+        .footer span { color: #B8AEF0; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="avatar"></div>
+    <div class="header-text">
+        <h1>Dr. Geovane Santiago</h1>
+        <h2>CAC, ROI e ROAS — Resultados Comerciais do Mês</h2>
+        <div class="period-tag">Novembro 2026 · Syncare</div>
+    </div>
+</div>
+
+<div class="overview">
+    <div class="ov-item ov-purple">
+        <div class="ov-label">Investimento (Meta Ads)</div>
+        <div class="ov-value">R$ 1.064,80</div>
+    </div>
+    <div class="ov-item ov-green">
+        <div class="ov-label">Faturamento</div>
+        <div class="ov-value">R$ 6.260,00</div>
+    </div>
+    <div class="ov-item">
+        <div class="ov-label">ROI</div>
+        <div class="ov-value">487,8%</div>
+    </div>
+    <div class="ov-item ov-orange">
+        <div class="ov-label">ROAS</div>
+        <div class="ov-value">R$ 5,88</div>
+    </div>
+</div>
+
+<div class="content">
+
+    <div class="note-box warn"><b>Premissa assumida:</b> os valores abaixo consideram as 2 vendas de tratamento como clientes distintos das 7 avaliações (não como upsell de quem já avaliou) — ou seja, 9 clientes únicos no total. Se algum tratamento for upsell de quem já fez avaliação neste mês, o CAC por cliente cai e o ROI por cliente sobe. Avisar se for o caso pra eu recalcular.</div>
+
+    <div class="section-header">
+        <h3>Faturamento do Mês</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Item</th><th>Quantidade</th><th>Ticket</th><th>Subtotal</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">Avaliação</td><td>7</td><td>R$ 180,00</td><td class="green">R$ 1.260,00</td>
+                </tr>
+                <tr>
+                    <td class="bold">Tratamento</td><td>2</td><td>R$ 2.500,00</td><td class="green">R$ 5.000,00</td>
+                </tr>
+                <tr>
+                    <td class="bold">Total</td><td class="bold">9 transações</td><td>—</td><td class="bold green">R$ 6.260,00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-header">
+        <h3>CAC — Custo de Aquisição de Cliente</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Métrica</th><th>Cálculo</th><th>Resultado</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">CAC por transação</td><td>R$ 1.064,80 ÷ 9</td><td class="orange">R$ 118,31</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por cliente único</td><td>R$ 1.064,80 ÷ 9</td><td class="orange">R$ 118,31</td>
+                </tr>
+                <tr>
+                    <td class="bold">Ticket médio por transação</td><td>R$ 6.260,00 ÷ 9</td><td class="purple">R$ 695,56</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-header">
+        <h3>ROI e ROAS</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Métrica</th><th>Cálculo</th><th>Resultado</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">ROI</td><td>(R$ 6.260,00 − R$ 1.064,80) ÷ R$ 1.064,80</td><td class="green">487,8%</td>
+                </tr>
+                <tr>
+                    <td class="bold">ROAS</td><td>R$ 6.260,00 ÷ R$ 1.064,80</td><td class="green">R$ 5,88 por R$1 investido</td>
+                </tr>
+                <tr>
+                    <td class="bold">Lucro bruto sobre a verba</td><td>R$ 6.260,00 − R$ 1.064,80</td><td class="green">R$ 5.195,20</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-header">
+        <h3>Taxa de Conversão</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Métrica</th><th>Cálculo</th><th>Resultado</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">Conversas + Leads gerados no mês</td><td>106 (WhatsApp) + 6 (Site)</td><td>112</td>
+                </tr>
+                <tr>
+                    <td class="bold">Taxa de conversão em venda</td><td>9 ÷ 112</td><td class="purple">8,04%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note-box"><b>Sobre esses números:</b> o investimento considerado é só o de Meta Ads de novembro (R$ 1.064,80, conforme relatório do mês) — não há Google Ads rodando pra este cliente. Faturamento e volume de vendas (7 avaliações + 2 tratamentos) foram informados diretamente pelo Erik, não vêm de um CRM integrado — qualquer venda fechada fora dessa contagem (ex. de meses anteriores que fechou agora) não está refletida aqui.</div>
+
+</div>
+
+<div class="footer">
+    Relatório gerado por <span>Arrive In Digital</span> &nbsp;·&nbsp; Período: Novembro 2026 &nbsp;·&nbsp; CAC/ROI calculado com dados informados pelo cliente + investimento real em Meta Ads
+</div>
+
+</body>
+</html>
