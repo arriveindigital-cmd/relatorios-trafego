@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Tráfego — Dra. Raisa Braz</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    @page { size: A4; margin: 12mm 0; }
+
+    html { background: #E8E5E0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: #F7F6F4;
+      color: #181818;
+      -webkit-font-smoothing: antialiased;
+      width: 210mm;
+      margin: 0 auto;
+      padding: 36px 44px 48px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid #181818;
+      margin-bottom: 28px;
+    }
+
+    .header-title { font-size: 20px; font-weight: 600; letter-spacing: -0.025em; }
+
+    .header-meta { text-align: right; font-size: 11px; color: #ABABAB; line-height: 1.7; }
+
+    .section { margin-bottom: 24px; }
+
+    .section-title {
+      font-size: 9px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #C0BCB5;
+      margin-bottom: 10px;
+    }
+
+    .platform-divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 32px 0 18px;
+    }
+    .platform-divider .line { flex: 1; height: 1px; background: #D8D4CE; }
+    .platform-divider .label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #181818; white-space: nowrap;
+    }
+    .platform-divider .label.google { color: #4285F4; }
+    .platform-divider .label.meta { color: #8B7FD6; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+
+    .kpi { background: #fff; padding: 14px 16px; border-radius: 3px; }
+
+    .kpi-label { font-size: 10px; color: #C0BCB5; letter-spacing: 0.03em; margin-bottom: 7px; }
+
+    .kpi-value { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+
+    .kpi-sub { font-size: 10px; color: #D4D0CA; margin-top: 4px; }
+
+    .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .card { background: #fff; border-radius: 3px; padding: 18px 20px; position: relative; }
+
+    .card.winner { border-left: 3px solid #2F7A57; }
+
+    .card-name { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 2px; }
+
+    .card-sub { font-size: 10px; color: #C0BCB5; margin-bottom: 16px; }
+
+    .card-metrics { display: flex; }
+    .card-metric { flex: 1; }
+    .card-metric + .card-metric { border-left: 1px solid #F0EDE8; padding-left: 14px; }
+
+    .cm-label { font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase; color: #C0BCB5; margin-bottom: 5px; }
+
+    .cm-value { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+
+    .cm-value.good { color: #2F7A57; }
+
+    .card-metrics-row2 { display: flex; margin-top: 12px; padding-top: 12px; border-top: 1px solid #F0EDE8; }
+
+    .card-metrics-row2 .card-metric .cm-value { font-size: 14px; }
+
+    .badge {
+      position: absolute; top: 14px; right: 14px;
+      font-size: 8px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #2F7A57; background: #EBF5EF; border-radius: 20px; padding: 3px 9px;
+    }
+
+    .table-wrap { background: #fff; border-radius: 3px; overflow: hidden; }
+
+    .creatives-table { width: 100%; border-collapse: collapse; }
+
+    .creatives-table thead tr { border-bottom: 1px solid #F0EDE8; }
+
+    .creatives-table th {
+      font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: #C0BCB5;
+      font-weight: 500; padding: 11px 14px; text-align: left; white-space: nowrap;
+    }
+
+    .creatives-table td {
+      font-size: 11.5px; padding: 10px 14px; border-bottom: 1px solid #F7F6F4; vertical-align: middle;
+    }
+
+    .creatives-table tbody tr:last-child td { border-bottom: none; }
+    .creatives-table tbody tr:hover td { background: #FAFAF9; }
+
+    .creatives-table tbody tr.row-top td:first-child { border-left: 3px solid #2F7A57; padding-left: 11px; }
+    .creatives-table tbody tr.row-rest td { color: #ABABAB; font-style: italic; }
+
+    .creative-link {
+      color: #181818; text-decoration: none; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .creative-link:hover { color: #2F7A57; }
+
+    .link-arrow { font-size: 10px; color: #C0BCB5; flex-shrink: 0; }
+
+    .cpl-good { color: #2F7A57; font-weight: 700; }
+    .cpl-mid  { color: #181818; font-weight: 600; }
+    .cpl-high { color: #B45309; font-weight: 600; }
+
+    td.num { text-align: right; }
+    th.num { text-align: right; }
+
+    .insight { background: #181818; border-radius: 3px; padding: 24px 28px; }
+    .insight-text { font-size: 13px; line-height: 1.8; color: #D8D4CE; }
+    .insight-text strong { color: #fff; }
+
+    .footer {
+      margin-top: 28px; padding-top: 14px; border-top: 1px solid #E5E2DC;
+      display: flex; justify-content: space-between; font-size: 10px; color: #D0CCC6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-title">Relatório de Tráfego Pago</div>
+    <div class="header-meta">
+      <div>Dra. Raisa Braz</div>
+      <div>Meta Ads + Google Ads &middot; 1&ndash;30 nov &middot; 2026</div>
+    </div>
+  </div>
+
+  <div class="platform-divider">
+    <span class="label meta">Meta Ads</span>
+    <div class="line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Resultados do período</div>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Investimento total</div>
+        <div class="kpi-value">R$1.160</div>
+        <div class="kpi-sub">R$583 WhatsApp · R$577 Form LP</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Conversas + leads</div>
+        <div class="kpi-value">116</div>
+        <div class="kpi-sub">89 WhatsApp · 27 Form LP</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Custo médio por resultado</div>
+        <div class="kpi-value">R$10,00</div>
+        <div class="kpi-sub">Sobre invest. das 2 campanhas ativas</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Pessoas alcançadas</div>
+        <div class="kpi-value">26.280</div>
+        <div class="kpi-sub">Alcance total da conta</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CPM médio</div>
+        <div class="kpi-value">R$21,69</div>
+        <div class="kpi-sub">Média da conta</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cliques no link</div>
+        <div class="kpi-value">770</div>
+        <div class="kpi-sub">Total da conta</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Comparativo de campanhas</div>
+    <div class="cards-2">
+
+      <div class="card winner">
+        <div class="badge">Melhor custo</div>
+        <div class="card-name">[TRÁFEGO] TOPO DE FUNIL - TESTE 01 - WHATSAPP</div>
+        <div class="card-sub">Objetivo conversa no WhatsApp &middot; 15 criativos testados</div>
+        <div class="card-metrics">
+          <div class="card-metric">
+            <div class="cm-label">Investido</div>
+            <div class="cm-value">R$583,25</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Conversas</div>
+            <div class="cm-value good">89</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Custo / conv.</div>
+            <div class="cm-value good">R$6,55</div>
+          </div>
+        </div>
+        <div class="card-metrics card-metrics-row2">
+          <div class="card-metric">
+            <div class="cm-label">CTR</div>
+            <div class="cm-value">0,71%</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Impressões</div>
+            <div class="cm-value">31.803</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">CPM</div>
+            <div class="cm-value">R$18,34</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-name">[TRÁFEGO] TOPO DE FUNIL - [FORM LP] — Cópia</div>
+        <div class="card-sub">Objetivo lead via formulário (pixel "Contato") &middot; 14 criativos testados</div>
+        <div class="card-metrics">
+          <div class="card-metric">
+            <div class="cm-label">Investido</div>
+            <div class="cm-value">R$577,28</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Leads</div>
+            <div class="cm-value">27</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Custo / lead</div>
+            <div class="cm-value">R$21,38</div>
+          </div>
+        </div>
+        <div class="card-metrics card-metrics-row2">
+          <div class="card-metric">
+            <div class="cm-label">CTR</div>
+            <div class="cm-value">2,51%</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">Impressões</div>
+            <div class="cm-value">21.710</div>
+          </div>
+          <div class="card-metric">
+            <div class="cm-label">CPM</div>
+            <div class="cm-value">R$26,59</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Criativos — WhatsApp (todos os que geraram conversa, ordenado por investimento)</div>
+    <div class="table-wrap">
+      <table class="creatives-table">
+        <thead>
+          <tr>
+            <th>Criativo</th>
+            <th class="num">Invest.</th>
+            <th class="num">Conv.</th>
+            <th class="num">CPL</th>
+            <th class="num">CTR</th>
+            <th class="num">CPM</th>
+            <th class="num">Impressões</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-top">
+            <td><a class="creative-link" href="https://www.instagram.com/p/DPwC7MVjFK4/" target="_blank">04 - VOCÊ DO MÉIER <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$344,12</td>
+            <td class="num">63</td>
+            <td class="num cpl-good">R$5,46</td>
+            <td class="num">0,57%</td>
+            <td class="num">R$16,64</td>
+            <td class="num">20.687</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DPwBr1CDAo_/" target="_blank">01 - FALE COMIGO <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$84,83</td>
+            <td class="num">11</td>
+            <td class="num cpl-good">R$7,71</td>
+            <td class="num">0,66%</td>
+            <td class="num">R$19,39</td>
+            <td class="num">4.375</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DPwCOnCDPBP/" target="_blank">03 - EXERCÍCIO <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$39,70</td>
+            <td class="num">4</td>
+            <td class="num cpl-mid">R$9,93</td>
+            <td class="num">1,15%</td>
+            <td class="num">R$25,47</td>
+            <td class="num">1.559</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DZVZrCUjBcK/" target="_blank">AD04 — Exercícios <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$39,44</td>
+            <td class="num">2</td>
+            <td class="num cpl-high">R$19,72</td>
+            <td class="num">0,76%</td>
+            <td class="num">R$17,65</td>
+            <td class="num">2.234</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DVI_bG4DDZ7/" target="_blank">01 - ALONGAMENTOS <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$24,81</td>
+            <td class="num">4</td>
+            <td class="num cpl-good">R$6,20</td>
+            <td class="num">1,86%</td>
+            <td class="num">R$27,21</td>
+            <td class="num">912</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DVI-H9djJf_/" target="_blank">00 - 12 HORAS SENTADO <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$12,70</td>
+            <td class="num">2</td>
+            <td class="num cpl-good">R$6,35</td>
+            <td class="num">1,30%</td>
+            <td class="num">R$32,99</td>
+            <td class="num">385</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DVJBLRgjKq0/" target="_blank">04 - PACIENTE <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$5,83</td>
+            <td class="num">1</td>
+            <td class="num cpl-mid">R$5,83</td>
+            <td class="num">0,45%</td>
+            <td class="num">R$26,14</td>
+            <td class="num">223</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DPwBW3DjPET/" target="_blank">00 - DOR NO OMBRO <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$4,18</td>
+            <td class="num">1</td>
+            <td class="num cpl-mid">R$4,18</td>
+            <td class="num">0,70%</td>
+            <td class="num">R$14,67</td>
+            <td class="num">285</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/DPwB4wYDJOq/" target="_blank">02 - POST IT <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$2,12</td>
+            <td class="num">1</td>
+            <td class="num cpl-good">R$2,12</td>
+            <td class="num">0,00%</td>
+            <td class="num">R$21,41</td>
+            <td class="num">99</td>
+          </tr>
+          <tr class="row-rest">
+            <td>+ 6 outros criativos (cauda de teste, sem conversa gerada)</td>
+            <td class="num">R$25,52</td>
+            <td class="num">0</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">1.238</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Criativos — Form LP (todos os que geraram lead, ordenado por investimento)</div>
+    <div class="table-wrap">
+      <table class="creatives-table">
+        <thead>
+          <tr>
+            <th>Criativo</th>
+            <th class="num">Invest.</th>
+            <th class="num">Leads</th>
+            <th class="num">CPL</th>
+            <th class="num">CTR</th>
+            <th class="num">CPM</th>
+            <th class="num">Impressões</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-top">
+            <td><a class="creative-link" href="https://www.instagram.com/p/Dc4NK9zM5zR/" target="_blank">04 - VOCÊ DO MÉIER — Cópia <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$509,28</td>
+            <td class="num">24</td>
+            <td class="num cpl-mid">R$21,22</td>
+            <td class="num">2,32%</td>
+            <td class="num">R$25,78</td>
+            <td class="num">19.757</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/Dc4NKNPDP3l/" target="_blank">AD02 — O Maior erro de quem tem dor no ciático — Cópia <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$10,06</td>
+            <td class="num">2</td>
+            <td class="num cpl-good">R$5,03</td>
+            <td class="num">5,54%</td>
+            <td class="num">R$34,81</td>
+            <td class="num">289</td>
+          </tr>
+          <tr>
+            <td><a class="creative-link" href="https://www.instagram.com/p/Dc4NKs_sLuN/" target="_blank">02 - AGUA C/ SAL — Cópia <span class="link-arrow">↗</span></a></td>
+            <td class="num">R$29,56</td>
+            <td class="num">1</td>
+            <td class="num cpl-high">R$29,56</td>
+            <td class="num">4,75%</td>
+            <td class="num">R$50,19</td>
+            <td class="num">589</td>
+          </tr>
+          <tr class="row-rest">
+            <td>+ 11 outros criativos (cauda de teste, sem lead no período)</td>
+            <td class="num">R$28,38</td>
+            <td class="num">0</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">1.075</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="platform-divider">
+    <span class="label google">Google Ads</span>
+    <div class="line"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Resultados do período</div>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Investimento total</div>
+        <div class="kpi-value">R$299,97</div>
+        <div class="kpi-sub">1 campanha Performance Max</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Conversões (ligações)</div>
+        <div class="kpi-value">9</div>
+        <div class="kpi-sub">8 ligações do anúncio + 1 do perfil</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Custo por conversão</div>
+        <div class="kpi-value">R$33,33</div>
+        <div class="kpi-sub">R$299,97 ÷ 9</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cliques</div>
+        <div class="kpi-value">151</div>
+        <div class="kpi-sub">CTR 6,83%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CPC médio</div>
+        <div class="kpi-value">R$1,99</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Impressões</div>
+        <div class="kpi-value">2.210</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Campanha — Performance Max</div>
+    <div class="card">
+      <div class="card-name">Campaign #1</div>
+      <div class="card-sub">Performance Max &middot; sem quebra por palavra-chave (tipo de campanha automatizada)</div>
+      <div class="card-metrics">
+        <div class="card-metric">
+          <div class="cm-label">Investido</div>
+          <div class="cm-value">R$299,97</div>
+        </div>
+        <div class="card-metric">
+          <div class="cm-label">Conversões</div>
+          <div class="cm-value good">9</div>
+        </div>
+        <div class="card-metric">
+          <div class="cm-label">Custo / conv.</div>
+          <div class="cm-value good">R$33,33</div>
+        </div>
+      </div>
+      <div class="card-metrics card-metrics-row2">
+        <div class="card-metric">
+          <div class="cm-label">CTR</div>
+          <div class="cm-value">6,83%</div>
+        </div>
+        <div class="card-metric">
+          <div class="cm-label">Cliques</div>
+          <div class="cm-value">151</div>
+        </div>
+        <div class="card-metric">
+          <div class="cm-label">CPC médio</div>
+          <div class="cm-value">R$1,99</div>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-top: 8px;">
+      <table class="creatives-table">
+        <thead>
+          <tr>
+            <th>Tipo de Conversão</th>
+            <th class="num">Quantidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-top">
+            <td>Ligações a partir do anúncio (Calls from ads)</td>
+            <td class="num">8</td>
+          </tr>
+          <tr>
+            <td>Ligação rastreada pelo perfil comercial (Business profile)</td>
+            <td class="num">1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Análise do período</div>
+    <div class="insight">
+      <div class="insight-text">
+        Novembro somou <strong>R$1.460,50</strong> entre as duas plataformas — R$1.160,53 no Meta Ads e R$299,97 no Google Ads. No <strong>Meta</strong>, o WhatsApp continua sendo o canal mais barato: R$6,55 por conversa contra R$21,38 por lead da Form LP, mais de 3x de diferença. O criativo <strong>"04 - VOCÊ DO MÉIER"</strong> domina as duas campanhas — sozinho, ele e sua cópia somaram R$853,40 (74% de todo investimento Meta) e entregaram 87 dos 116 resultados do mês. Vale testar esse mesmo ângulo em novos formatos antes que ele sature. No <strong>Google</strong>, a única campanha ativa é <strong>Performance Max</strong>, sem quebra por palavra-chave — as 9 conversões registradas são todas ligações (8 direto do anúncio, 1 via perfil comercial), a R$33,33 cada, mais caro que qualquer resultado do Meta neste mês. Como é PMax, não há controle fino de onde o orçamento está sendo direcionado — vale considerar migrar pra uma campanha de Pesquisa com palavras-chave específicas pra ganhar visibilidade sobre o que está gerando a ligação. Prioridade pra dezembro: manter o orçamento girando em "VOCÊ DO MÉIER" nas duas campanhas de Meta, e avaliar com o Erik se vale testar uma campanha de Pesquisa no Google como alternativa à Performance Max.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Dra. Raisa Braz &middot; Meta Ads + Google Ads &middot; 1&ndash;30 nov 2026</span>
+    <span>Gerado em dezembro de 2026</span>
+  </div>
+
+</body>
+</html>
