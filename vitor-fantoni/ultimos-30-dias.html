@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Marketing — Dr. Vitor Fantoni | Últimos 30 dias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #101012;
+            --card: #18181B;
+            --purple: #52525B;
+            --purple-light: #A1A1AA;
+            --teal: #94A3B8;
+            --green: #4ADE80;
+            --orange: #FB923C;
+            --red: #F87171;
+            --text: #F1F0FF;
+            --text-muted: #8E8E96;
+            --border: #27272A;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            min-width: 900px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #151517 0%, #1D1D20 40%, #151517 100%);
+            padding: 24px 56px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(139,127,214,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .avatar {
+            width: 52px; height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B7FD6, var(--teal));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; flex-shrink: 0;
+            box-shadow: 0 0 0 4px rgba(139,127,214,0.2);
+        }
+        .header-text h1 { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .header-text h2 { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+        .header-text .period-tag {
+            display: inline-block; margin-top: 6px;
+            font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+            background: rgba(139,127,214,0.2); color: #B8AEF0;
+            border: 1px solid rgba(139,127,214,0.3);
+        }
+
+        .overview {
+            display: grid; grid-template-columns: repeat(6, 1fr);
+            gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);
+        }
+        .ov-item { background: var(--card); padding: 24px 18px; }
+        .ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+        .ov-value { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .ov-purple .ov-value { color: #B8AEF0; }
+        .ov-green .ov-value  { color: var(--green); }
+        .ov-teal .ov-value   { color: var(--teal); }
+        .ov-orange .ov-value { color: var(--orange); }
+
+        .content { padding: 40px 56px 56px; }
+
+        .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .section-header h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+
+        .badge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+        .badge-perf  { background: rgba(139,127,214,0.2); color: #B8AEF0; border: 1px solid rgba(139,127,214,0.35); }
+        .badge-off   { background: rgba(142,142,150,0.12); color: var(--text-muted); border: 1px solid rgba(142,142,150,0.2); }
+        .badge-active  { background: rgba(74,222,128,0.12); color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
+        .badge-paused  { background: rgba(251,146,60,0.12); color: var(--orange); border: 1px solid rgba(251,146,60,0.25); }
+
+        .campaign-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+        .camp-header {
+            padding: 20px 28px; display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(to right, rgba(139,127,214,0.08) 0%, transparent 100%);
+        }
+        .camp-title { font-size: 15px; font-weight: 700; color: #fff; }
+        .camp-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+        .camp-badges { display: flex; gap: 8px; align-items: center; }
+
+        .metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+        .met-col { padding: 24px 28px; border-right: 1px solid var(--border); }
+        .met-col:last-child { border-right: none; }
+        .met-col-title {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px;
+            color: var(--text-muted); font-weight: 700; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .met-col-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .met-item { margin-bottom: 16px; }
+        .met-item:last-child { margin-bottom: 0; }
+        .met-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+        .met-value { font-size: 20px; font-weight: 700; color: var(--text); }
+        .met-value.lg { font-size: 28px; letter-spacing: -0.5px; }
+        .met-value.sm { font-size: 14px; font-weight: 500; }
+        .met-value.purple { color: #B8AEF0; }
+        .met-value.green  { color: var(--green); }
+        .met-value.teal   { color: var(--teal); }
+        .met-value.orange { color: var(--orange); }
+
+        .ads-section { border-top: 1px solid var(--border); padding: 20px 28px 24px; }
+        .ads-heading { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+        td { font-size: 13px; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        td.bold   { font-weight: 600; }
+        td.green  { color: var(--green); font-weight: 600; }
+        td.orange { color: var(--orange); font-weight: 600; }
+        td.teal   { color: var(--teal); font-weight: 600; }
+        td.muted  { color: var(--text-muted); }
+
+        .chip { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+        .chip-best { background: rgba(74,222,128,0.15); color: var(--green); }
+        .chip-vol  { background: rgba(161,161,170,0.15); color: var(--purple-light); }
+        .chip-warn { background: rgba(251,146,60,0.15); color: var(--orange); }
+        .chip-new  { background: rgba(148,163,184,0.12); color: var(--teal); }
+
+        .note-box { margin: 0 0 20px; padding: 12px 16px; background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.25); border-radius: 10px; font-size: 12px; color: var(--text-muted); }
+        .note-box b { color: var(--teal); }
+        .note-box.inline { margin: 0 28px 0; border-radius: 8px; }
+
+        .ad-link { color: var(--purple-light); text-decoration: none; border-bottom: 1px dotted rgba(161,161,170,0.5); }
+        .ad-link:hover { border-bottom-style: solid; }
+
+        .footer { text-align: center; padding: 28px 56px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+        .footer span { color: #B8AEF0; font-weight: 600; }
+    
+        .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+        .sum-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 26px; }
+        .sum-card h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 12px; }
+        .sum-card.good h4 { color: var(--green); } .sum-card.bad h4 { color: var(--orange); } .sum-card.next h4 { color: #B8AEF0; }
+        .sum-card ul { list-style: none; } .sum-card li { font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .sum-card li:last-child { border-bottom: none; } .sum-card li b { color: #fff; }
+        .sum-wide { grid-column: 1 / -1; }
+        .lead { font-size: 15px; color: var(--text); margin-bottom: 24px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="header">
+    <div class="avatar"></div>
+    <div class="header-text">
+        <h1>Dr. Vitor Fantoni</h1>
+        <h2>Relatório de Marketing Digital — Meta Ads e Google Ads</h2>
+        <div class="period-tag">Últimos 30 dias · 09/11 — 08/12/2026</div>
+    </div>
+</div>
+
+<div class="overview">
+  <div class="ov-item ov-purple"><div class="ov-label">Investimento Total</div><div class="ov-value">R$ 2.883,41</div><div class="ov-sub">Meta R$ 1.255,08 · Google R$ 1.628,33</div></div>
+  <div class="ov-item ov-green"><div class="ov-label">Conversas (WhatsApp)</div><div class="ov-value">53</div><div class="ov-sub">Meta Ads · R$ 23,68 por conversa (todo o Meta)</div></div>
+  <div class="ov-item ov-orange"><div class="ov-label">Custo / Conversa</div><div class="ov-value">R$ 13,71</div><div class="ov-sub">campanha de WhatsApp</div></div>
+  <div class="ov-item"><div class="ov-label">Conversões Google</div><div class="ov-value">9</div><div class="ov-sub">R$ 180,93 cada · 3 formulário + 6 WhatsApp</div></div>
+  <div class="ov-item ov-teal"><div class="ov-label">Visitas ao Perfil</div><div class="ov-value">3.266</div><div class="ov-sub">R$ 0,25 por visita</div></div>
+  <div class="ov-item"><div class="ov-label">Alcance (Meta)</div><div class="ov-value">54.884</div><div class="ov-sub">116.444 impressões</div></div>
+</div>
+<div class="content">
+    <div class="note-box"><b>Sobre este relatório:</b> período de 09/11 a 08/12/2026, com Meta Ads (conta "CA - Dr. Vitor Fantoni") e Google Ads (Rede de Pesquisa). Conversas = conversas iniciadas no WhatsApp ou no direct, como o Meta registra. CTR calculado por cliques no link. Os criativos com link abrem a publicação no Instagram. O site ficou sem formulário entre 18/11 e 03/12 (botões direto para o WhatsApp) e voltou a ter formulário em 04/12.</div>
+    <div class="section-header"><h3>Resumo do período</h3><div class="badge badge-perf">Leitura</div><div class="section-line"></div></div>
+    
+<p class="lead">Nos últimos 30 dias foram investidos <b>R$ 2.883,41</b> (R$ 1.255,08 no Meta e R$ 1.628,33 no Google).
+O Meta gerou <b>53 conversas no WhatsApp</b>; a campanha de WhatsApp, criada em 25/11, chegou a <b>R$ 13,71 por conversa</b>.
+O Google registrou 9 conversões (3 formulários e 6 cliques no WhatsApp), a R$ 180,93 cada: cerca de 13 vezes o custo da conversa no Meta.</p>
+<div class="summary">
+  <div class="sum-card good"><h4>O que funcionou</h4><ul>
+    <li><b>Campanha de WhatsApp no Meta:</b> 28 conversas a R$ 13,71 cada, desde 25/11.</li>
+    <li><b>Medicamento - Quimio oral:</b> sozinho trouxe 12 conversas a R$ 13,29 cada. Tema específico (quimioterapia oral negada) e a regra que protege o paciente.</li>
+    <li><b>Reels com o Dr. Vitor falando:</b> Novembro Azul e "Se eu processar o plano me cancela" trouxeram 3 conversas cada, a cerca de R$ 6.</li>
+    <li><b>Posts impulsionados:</b> 3.266 visitas ao perfil a R$ 0,25 cada e 25 conversas no direct.</li>
+  </ul></div>
+  <div class="sum-card bad"><h4>O que não funcionou</h4><ul>
+    <li><b>Google Ads:</b> R$ 1.628,33 por 9 conversões (R$ 180,93 cada). A busca pelo tema é pequena, os escritórios grandes de SP dominam as primeiras posições e quem pesquisa costuma querer a informação, não um advogado.</li>
+    <li><b>Correspondência ampla no Google:</b> a palavra "advogado direito da saúde" gastou R$ 717,81 aparecendo em buscas sem relação ("legal", "site advocacia", remédio pelo SUS). Pausada em 30/11.</li>
+    <li><b>Campanha de site no Meta:</b> 104 visitas à página e nenhum formulário enviado. Pausada em 08/12.</li>
+    <li><b>Criativos de autismo:</b> gastaram sem trazer conversas na mesma proporção dos de medicamento e cancelamento. Pausados em 08/12.</li>
+  </ul></div>
+  <div class="sum-card next sum-wide"><h4>Próximos passos</h4><ul>
+    <li><b>Concentrar a verba na campanha de WhatsApp do Meta</b>, onde a conversa custa cerca de R$ 14. Hoje ela roda com os 8 criativos que trouxeram resultado.</li>
+    <li><b>Google:</b> pausar ao fim do saldo atual e retomar só com verba maior e foco nos termos de maior intenção.</li>
+    <li><b>Novos criativos no formato que funcionou:</b> negativa específica (medicamento oncológico, cancelamento) + a regra que protege o paciente, e mais vídeos do Dr. Vitor falando.</li>
+    <li><b>Acompanhar as conversas no CRM:</b> registrar quantas viraram consulta e contrato, para medir o retorno de verdade.</li>
+  </ul></div>
+</div>
+
+    <div class="section-header" style="margin-top: 32px;"><h3>Performance — Meta Ads</h3><div class="badge badge-perf">Conversão</div><div class="section-line"></div></div>
+    <div class="campaign-card"><div class="camp-header"><div><div class="camp-title">[LEADS][WPP] - [Vitor Fantoni][Autismo, Medicamento e Cancelamento] - Nov26</div><div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;·&nbsp; 16 criativos com veiculação &nbsp;·&nbsp; desde 25/11</div></div><div class="camp-badges"><div class="badge badge-active">Ativa</div></div></div><div class="metrics-grid"><div class="met-col"><div class="met-col-title">Investimento</div><div class="met-item"><div class="met-label">Valor Investido</div><div class="met-value lg purple">R$ 383,77</div></div><div class="met-item"><div class="met-label">CPM · Cliques no Link</div><div class="met-value sm">R$ 24,83 &nbsp;·&nbsp; 130 cliques</div></div></div><div class="met-col"><div class="met-col-title">Alcance e Impressões</div><div class="met-item"><div class="met-label">Impressões</div><div class="met-value lg">15.458</div></div><div class="met-item"><div class="met-label">Alcance</div><div class="met-value ">8.097</div></div><div class="met-item"><div class="met-label">CTR (link)</div><div class="met-value sm">0,84%</div></div></div><div class="met-col"><div class="met-col-title">Resultados</div><div class="met-item"><div class="met-label">Conversas Geradas</div><div class="met-value lg orange">28</div></div><div class="met-item"><div class="met-label">Custo por Conversa</div><div class="met-value orange">R$ 13,71</div></div></div></div><div class="ads-section"><div class="ads-heading">Detalhamento por Criativo</div><table><thead><tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conversa</th><th>Cliques (link)</th><th>Impressões</th></tr></thead><tbody><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgKy8sEgRQJ/" target="_blank">AD06 - [Estático] - Medicamento - Quimio oral</a> <span class="chip chip-vol">Mais Conversas</span></td><td>R$ 159,46</td><td class="green">12</td><td class="orange">R$ 13,29</td><td>95</td><td>8.978</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgOCQLogMNu/" target="_blank">AD10 - [Reels] - Novembro Azul</a></td><td>R$ 18,32</td><td class="green">3</td><td class="orange">R$ 6,11</td><td>4</td><td>537</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgOCZm0gs9J/" target="_blank">AD11 - [Reels] - Se eu processar o plano me cancela</a></td><td>R$ 19,45</td><td class="green">3</td><td class="orange">R$ 6,48</td><td>3</td><td>397</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgKy9gQgClh/" target="_blank">AD07 - [Estático] - Cancelamento - Carta</a> <span class="chip chip-best">Melhor Custo</span></td><td>R$ 9,15</td><td class="green">2</td><td class="orange">R$ 4,58</td><td>2</td><td>346</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgOCf-eg27C/" target="_blank">AD12 - [Reels] - Seleção de risco</a></td><td>R$ 44,85</td><td class="green">2</td><td class="orange">R$ 22,43</td><td>6</td><td>913</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgKy8EFAPJX/" target="_blank">AD05 - [Estático] - Medicamento - Fora do rol</a></td><td>R$ 2,47</td><td class="green">1</td><td class="orange">R$ 2,47</td><td>2</td><td>122</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgKy7oEAeBc/" target="_blank">AD04 - [Estático] - Medicamento - Remédio negado</a></td><td>R$ 7,22</td><td class="green">1</td><td class="orange">R$ 7,22</td><td>2</td><td>257</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgOC1VcgMZ5/" target="_blank">AD16 - [Reels] - Coparticipação maior que mensalidade</a></td><td>R$ 14,52</td><td class="green">1</td><td class="orange">R$ 14,52</td><td>3</td><td>431</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgOClEqgctQ/" target="_blank">AD13 - [Reels] - Autismo limite de sessões</a> <span class="chip chip-warn">Pausado em 08/12</span></td><td>R$ 16,56</td><td class="green">1</td><td class="orange">R$ 16,56</td><td>0</td><td>486</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgKy7NAAbyY/" target="_blank">AD03 - [Estático] - Autismo - Método negado</a> <span class="chip chip-warn">Pausado em 08/12</span></td><td>R$ 25,57</td><td class="green">1</td><td class="orange">R$ 25,57</td><td>5</td><td>817</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgKy6aHg3gG/" target="_blank">AD02 - [Estático] - Autismo - Sem vaga</a> <span class="chip chip-warn">Pausado em 08/12</span></td><td>R$ 29,79</td><td class="green">1</td><td class="orange">R$ 29,79</td><td>4</td><td>1.031</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgOCwydgDFc/" target="_blank">AD15 - [Reels] - Remédio de câncer uso em casa</a> <span class="chip chip-warn">Pausado em 08/12</span></td><td class="muted">R$ 2,61</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">83</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgKy5pzgi-Y/" target="_blank">AD01 - [Estático] - Autismo - Limite de sessões</a> <span class="chip chip-warn">Pausado em 08/12</span></td><td class="muted">R$ 3,10</td><td class="muted">—</td><td class="muted">—</td><td class="muted">1</td><td class="muted">95</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgKy-joAK8D/" target="_blank">AD09 - [Estático] - Cancelamento - Plano MEI</a> <span class="chip chip-warn">Pausado em 08/12</span></td><td class="muted">R$ 3,54</td><td class="muted">—</td><td class="muted">—</td><td class="muted">1</td><td class="muted">89</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgKy9_SAxQE/" target="_blank">AD08 - [Estático] - Cancelamento - Em tratamento</a> <span class="chip chip-warn">Pausado em 08/12</span></td><td class="muted">R$ 3,67</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0</td><td class="muted">209</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgOCq1IAGKY/" target="_blank">AD14 - [Reels] - Carta de cancelamento</a> <span class="chip chip-warn">Pausado em 08/12</span></td><td class="muted">R$ 23,49</td><td class="muted">—</td><td class="muted">—</td><td class="muted">2</td><td class="muted">667</td></tr></tbody></table></div></div>
+    <div class="campaign-card"><div class="camp-header"><div><div class="camp-title">[LEADS][SITE] - [Vitor Fantoni][Autismo, Medicamento e Cancelamento] - Dez26</div><div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Leads no site (formulário) &nbsp;·&nbsp; rodou de 05/12 a 08/12</div></div><div class="camp-badges"><div class="badge badge-paused">Pausada</div></div></div><div class="metrics-grid"><div class="met-col"><div class="met-col-title">Investimento</div><div class="met-item"><div class="met-label">Valor Investido</div><div class="met-value lg purple">R$ 65,05</div></div><div class="met-item"><div class="met-label">CPM · Cliques no Link</div><div class="met-value sm">R$ 31,39 &nbsp;·&nbsp; 197 cliques</div></div></div><div class="met-col"><div class="met-col-title">Alcance e Impressões</div><div class="met-item"><div class="met-label">Impressões</div><div class="met-value lg">2.072</div></div><div class="met-item"><div class="met-label">Visitas à página</div><div class="met-value ">104</div></div><div class="met-item"><div class="met-label">CTR (link)</div><div class="met-value sm">9,51%</div></div></div><div class="met-col"><div class="met-col-title">Resultados</div><div class="met-item"><div class="met-label">Leads no Site</div><div class="met-value lg orange">0</div></div><div class="met-item"><div class="met-label">Custo por Lead</div><div class="met-value orange">—</div></div></div></div><div class="note-box inline" style="margin-top:16px"><b>Por que foi pausada:</b> a campanha levou 104 pessoas até a página, mas nenhuma concluiu o formulário. O formulário foi testado e funciona; o problema é de conversão da página (5 etapas antes do WhatsApp), não técnico. O mesmo criativo indo direto para o WhatsApp custou cerca de R$ 14 por conversa.</div><div class="ads-section"><div class="ads-heading">Detalhamento por Criativo</div><table><thead><tr><th>Criativo</th><th>Investido</th><th>Cliques (link)</th><th>Impressões</th><th>Leads</th></tr></thead><tbody><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimdglgfWh/" target="_blank">AD06 - [Estático] - Medicamento - Quimio oral</a></td><td class="muted">R$ 18,50</td><td class="muted">20</td><td class="muted">615</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimlQggjtI/" target="_blank">AD15 - [Reels] - Remédio de câncer uso em casa</a></td><td class="muted">R$ 11,59</td><td class="muted">12</td><td class="muted">218</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimjpngXKf/" target="_blank">AD12 - [Reels] - Seleção de risco</a></td><td class="muted">R$ 7,06</td><td class="muted">3</td><td class="muted">124</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimlY7AHrr/" target="_blank">AD14 - [Reels] - Carta de cancelamento</a></td><td class="muted">R$ 6,40</td><td class="muted">89</td><td class="muted">436</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimkS0gqpK/" target="_blank">AD13 - [Reels] - Autismo limite de sessões</a></td><td class="muted">R$ 5,91</td><td class="muted">16</td><td class="muted">149</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimZ38gbX7/" target="_blank">AD01 - [Estático] - Autismo - Limite de sessões</a></td><td class="muted">R$ 4,03</td><td class="muted">8</td><td class="muted">94</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/Dgimio7gGNC/" target="_blank">AD10 - [Reels] - Novembro Azul</a></td><td class="muted">R$ 3,33</td><td class="muted">36</td><td class="muted">188</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimapXgnZV/" target="_blank">AD02 - [Estático] - Autismo - Sem vaga</a></td><td class="muted">R$ 2,33</td><td class="muted">4</td><td class="muted">58</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/Dgimb4tAVN4/" target="_blank">AD04 - [Estático] - Medicamento - Remédio negado</a></td><td class="muted">R$ 1,26</td><td class="muted">0</td><td class="muted">28</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimfVxAgB9/" target="_blank">AD09 - [Estático] - Cancelamento - Plano MEI</a></td><td class="muted">R$ 1,26</td><td class="muted">2</td><td class="muted">42</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimbPHgv1j/" target="_blank">AD03 - [Estático] - Autismo - Método negado</a></td><td class="muted">R$ 1,22</td><td class="muted">2</td><td class="muted">30</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimeINAI1H/" target="_blank">AD07 - [Estático] - Cancelamento - Carta</a></td><td class="muted">R$ 0,83</td><td class="muted">0</td><td class="muted">20</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/Dgimc-VgB1K/" target="_blank">AD05 - [Estático] - Medicamento - Fora do rol</a></td><td class="muted">R$ 0,68</td><td class="muted">0</td><td class="muted">12</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimehoA2Ef/" target="_blank">AD08 - [Estático] - Cancelamento - Em tratamento</a></td><td class="muted">R$ 0,48</td><td class="muted">1</td><td class="muted">38</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimlzTAm63/" target="_blank">AD16 - [Reels] - Coparticipação maior que mensalidade</a></td><td class="muted">R$ 0,15</td><td class="muted">3</td><td class="muted">14</td><td class="muted">—</td></tr><tr class="muted"><td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DgimjJcg8ax/" target="_blank">AD11 - [Reels] - Se eu processar o plano me cancela</a></td><td class="muted">R$ 0,02</td><td class="muted">1</td><td class="muted">6</td><td class="muted">—</td></tr></tbody></table></div></div>
+    <div class="section-header" style="margin-top: 32px;"><h3>Branding — Instagram</h3><div class="badge badge-off">Visitas ao perfil</div><div class="section-line"></div></div>
+    <div class="campaign-card"><div class="camp-header"><div><div class="camp-title">Posts impulsionados do Instagram (7)</div><div class="camp-sub">Impulsionamentos · Meta Ads &nbsp;|&nbsp; Objetivo: Visitas ao perfil</div></div><div class="camp-badges"><div class="badge badge-active">2 ativos</div></div></div><div class="metrics-grid"><div class="met-col"><div class="met-col-title">Investimento</div><div class="met-item"><div class="met-label">Valor Investido</div><div class="met-value lg purple">R$ 806,26</div></div></div><div class="met-col"><div class="met-col-title">Alcance e Impressões</div><div class="met-item"><div class="met-label">Impressões</div><div class="met-value lg">98.914</div></div><div class="met-item"><div class="met-label">Alcance (soma dos posts)</div><div class="met-value ">71.434</div></div></div><div class="met-col"><div class="met-col-title">Resultados</div><div class="met-item"><div class="met-label">Visitas ao Perfil</div><div class="met-value lg teal">3.266</div></div><div class="met-item"><div class="met-label">Custo por Visita</div><div class="met-value teal">R$ 0,25</div></div><div class="met-item"><div class="met-label">Conversas no direct</div><div class="met-value sm">25</div></div></div></div><div class="ads-section"><div class="ads-heading">Detalhamento por Post</div><table><thead><tr><th>Post</th><th>Investido</th><th>Visitas ao Perfil</th><th>Custo / Visita</th><th>Conversas</th><th>Impressões</th></tr></thead><tbody><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAJ13-gfiG/" target="_blank">Nem todo contrato chamado de...</a> <span class="chip chip-warn">Pausado</span></td><td>R$ 150,23</td><td class="teal">807</td><td>R$ 0,19</td><td class="green">6</td><td>23.659</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dees2GEsH5W/" target="_blank">Quando o reajuste pesa no...</a> <span class="chip chip-warn">Pausado</span></td><td>R$ 130,33</td><td class="teal">640</td><td>R$ 0,20</td><td class="green">6</td><td>20.249</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgF6jodgKxp/" target="_blank">“Falta de interesse comercial”...</a></td><td>R$ 94,45</td><td class="teal">502</td><td>R$ 0,19</td><td class="green">6</td><td>13.913</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAJh-QgOmh/" target="_blank">“Off-label” não é sinônimo de...</a> <span class="chip chip-warn">Pausado</span></td><td>R$ 130,27</td><td class="teal">420</td><td>R$ 0,31</td><td class="green">3</td><td>13.045</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAJTDhglEg/" target="_blank">Tem tratamentos que não estão...</a></td><td>R$ 153,21</td><td class="teal">403</td><td>R$ 0,38</td><td class="green">3</td><td>13.411</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAI-78AIJ6/" target="_blank">Negativa de exame,...</a> <span class="chip chip-warn">Pausado</span></td><td>R$ 73,77</td><td class="teal">194</td><td>R$ 0,38</td><td class="green">1</td><td>5.625</td></tr><tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAJsLcAmzC/" target="_blank">Receber um percentual de...</a> <span class="chip chip-warn">Pausado</span></td><td>R$ 74,00</td><td class="teal">300</td><td>R$ 0,25</td><td class="muted">—</td><td>9.012</td></tr></tbody></table></div></div>
+    <div class="section-header" style="margin-top: 32px;"><h3>Google Ads — Rede de Pesquisa</h3><div class="badge badge-perf">Conversão</div><div class="section-line"></div></div>
+    <div class="campaign-card"><div class="camp-header"><div><div class="camp-title">[Pesquisa] Plano de Saúde - Ribeirão Preto e Região</div><div class="camp-sub">Campanha · Google Ads &nbsp;|&nbsp; Rede de Pesquisa &nbsp;·&nbsp; estado de SP desde 18/11 &nbsp;·&nbsp; R$ 30/dia desde 30/11</div></div><div class="camp-badges"><div class="badge badge-active">Ativa</div></div></div><div class="metrics-grid"><div class="met-col"><div class="met-col-title">Investimento</div><div class="met-item"><div class="met-label">Valor Investido</div><div class="met-value lg purple">R$ 1.628,33</div></div><div class="met-item"><div class="met-label">CPC médio</div><div class="met-value sm">R$ 4,86</div></div></div><div class="met-col"><div class="met-col-title">Alcance e Cliques</div><div class="met-item"><div class="met-label">Impressões</div><div class="met-value lg">6.893</div></div><div class="met-item"><div class="met-label">Cliques</div><div class="met-value ">335</div></div><div class="met-item"><div class="met-label">CTR</div><div class="met-value sm">4,86%</div></div></div><div class="met-col"><div class="met-col-title">Resultados</div><div class="met-item"><div class="met-label">Conversões</div><div class="met-value lg orange">9</div></div><div class="met-item"><div class="met-label">Custo por Conversão</div><div class="met-value orange">R$ 180,93</div></div><div class="met-item"><div class="met-label">Formulário · Clique no WhatsApp</div><div class="met-value sm">3 · 6</div></div><div class="met-item"><div class="met-label">Parcela de impressões</div><div class="met-value sm">9,99%</div></div></div></div><div class="note-box inline" style="margin-top:16px"><b>*Conversões no Google:</b> o Google registrou 9 conversões no período: 3 formulários enviados no site (14/11, 16/11 e 02/12) e 6 cliques no botão de WhatsApp (19, 21, 22, 24 e 25/11, quando o site ficou sem formulário, e 02/12). O clique no botão conta quando a pessoa toca em "WhatsApp", não quando envia a mensagem. Em 02/12 a mesma pessoa contou duas vezes (formulário + redirecionamento automático para o WhatsApp); desde 04/12 só o formulário conta como conversão.</div><div class="ads-section"><div class="ads-heading">Por grupo de anúncios</div><table><thead><tr><th>Grupo</th><th>Investido</th><th>Cliques</th><th>CPC</th><th>Impressões</th><th>Conversões*</th></tr></thead><tbody><tr><td class="bold">Advogado plano de saúde</td><td>R$ 771,46</td><td>160</td><td>R$ 4,82</td><td>3.743</td><td>4</td></tr><tr><td class="bold">Medicamentos</td><td>R$ 459,15</td><td>98</td><td>R$ 4,69</td><td>1.472</td><td>2</td></tr><tr><td class="bold">Cancelamento</td><td>R$ 160,43</td><td>31</td><td>R$ 5,18</td><td>463</td><td>2</td></tr><tr><td class="bold">Reajuste</td><td>R$ 131,18</td><td>22</td><td>R$ 5,96</td><td>554</td><td>0</td></tr><tr><td class="bold">Negativa de cobertura</td><td>R$ 106,11</td><td>24</td><td>R$ 4,42</td><td>661</td><td>1</td></tr></tbody></table></div><div class="ads-section"><div class="ads-heading">Palavras-chave que mais gastaram</div><table><thead><tr><th>Palavra-chave</th><th>Correspondência</th><th>Investido</th><th>Cliques</th><th>Conversões*</th></tr></thead><tbody><tr><td class="bold">advogado direito da saúde</td><td class="muted">Ampla (pausada em 30/11)</td><td>R$ 717,81</td><td>154</td><td>4</td></tr><tr><td class="bold">plano de saúde negou medicamento</td><td class="muted">Ampla (pausada em 30/11)</td><td>R$ 305,46</td><td>65</td><td>1</td></tr><tr><td class="bold">plano de saúde pode cancelar contrato</td><td class="muted">Frase</td><td>R$ 95,23</td><td>16</td><td>2</td></tr><tr><td class="bold">advogado medicamento plano de saúde</td><td class="muted">Ampla (pausada em 30/11)</td><td>R$ 91,51</td><td>20</td><td>1</td></tr><tr><td class="bold">ação contra plano de saúde</td><td class="muted">Ampla (pausada em 30/11)</td><td>R$ 74,26</td><td>19</td><td>1</td></tr><tr><td class="bold">medicamento de alto custo plano de saúde</td><td class="muted">Frase</td><td>R$ 46,89</td><td>10</td><td>0</td></tr><tr><td class="bold">reajuste plano de saúde idoso</td><td class="muted">Frase</td><td>R$ 44,63</td><td>6</td><td>0</td></tr><tr><td class="bold">advogado direito médico ribeirão preto</td><td class="muted">Exata</td><td>R$ 34,64</td><td>2</td><td>0</td></tr><tr><td class="bold">reajuste faixa etária plano de saúde</td><td class="muted">Frase</td><td>R$ 32,20</td><td>6</td><td>0</td></tr><tr><td class="bold">plano de saúde cancelado</td><td class="muted">Ampla (pausada em 30/11)</td><td>R$ 31,86</td><td>8</td><td>0</td></tr><tr><td class="bold">reajuste faixa etária plano de saúde</td><td class="muted">Exata</td><td>R$ 19,80</td><td>3</td><td>0</td></tr><tr><td class="bold">medicamento de alto custo plano de saúde</td><td class="muted">Exata</td><td>R$ 15,29</td><td>3</td><td>0</td></tr></tbody></table></div></div>
+</div>
+<div class="footer">
+    Relatório gerado por <span>Arrive In Digital</span> &nbsp;·&nbsp; Período: 09/11/2026 — 08/12/2026 &nbsp;·&nbsp; Dados: Meta Ads Manager e Google Ads
+</div>
+</body>
+</html>
