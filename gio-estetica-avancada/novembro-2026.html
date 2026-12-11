@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Marketing — Gio Estética Avançada (Rochdale) | Novembro 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #101012;
+            --card: #18181B;
+            --purple: #52525B;
+            --purple-light: #A1A1AA;
+            --teal: #94A3B8;
+            --green: #4ADE80;
+            --orange: #FB923C;
+            --red: #F87171;
+            --text: #F1F0FF;
+            --text-muted: #8E8E96;
+            --border: #27272A;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            line-height: 1.6;
+            min-width: 900px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #151517 0%, #1D1D20 40%, #151517 100%);
+            padding: 24px 56px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(139,127,214,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .avatar {
+            width: 52px; height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B7FD6, var(--teal));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; flex-shrink: 0;
+            box-shadow: 0 0 0 4px rgba(139,127,214,0.2);
+        }
+        .header-text h1 { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .header-text h2 { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+        .header-text .period-tag {
+            display: inline-block; margin-top: 6px;
+            font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+            background: rgba(139,127,214,0.2); color: #B8AEF0;
+            border: 1px solid rgba(139,127,214,0.3);
+        }
+
+        .overview {
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);
+        }
+        .ov-item { background: var(--card); padding: 24px 28px; }
+        .ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+        .ov-value { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .ov-purple .ov-value { color: #B8AEF0; }
+        .ov-green .ov-value  { color: var(--green); }
+        .ov-teal .ov-value   { color: var(--teal); }
+        .ov-orange .ov-value { color: var(--orange); }
+
+        .delta { font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .d-pos  { color: var(--green); }
+        .d-neg  { color: var(--red); }
+        .d-warn { color: var(--orange); }
+
+        .content { padding: 40px 56px 56px; }
+
+        .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+        .section-header h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+
+        .badge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+        .badge-perf  { background: rgba(139,127,214,0.2); color: #B8AEF0; border: 1px solid rgba(139,127,214,0.35); }
+        .badge-brand { background: rgba(148,163,184,0.15); color: var(--teal); border: 1px solid rgba(148,163,184,0.3); }
+        .badge-off   { background: rgba(142,142,150,0.12); color: var(--text-muted); border: 1px solid rgba(142,142,150,0.2); }
+        .badge-new   { background: rgba(74,222,128,0.12); color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
+        .badge-pause { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
+
+        .campaign-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+        .camp-header {
+            padding: 20px 28px; display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(to right, rgba(139,127,214,0.08) 0%, transparent 100%);
+        }
+        .camp-header.brand-grad { background: linear-gradient(to right, rgba(148,163,184,0.07) 0%, transparent 100%); }
+        .camp-title { font-size: 15px; font-weight: 700; color: #fff; }
+        .camp-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+        .camp-badges { display: flex; gap: 8px; align-items: center; }
+
+        .metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+        .met-col { padding: 24px 28px; border-right: 1px solid var(--border); }
+        .met-col:last-child { border-right: none; }
+        .met-col-title {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px;
+            color: var(--text-muted); font-weight: 700; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .met-col-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .met-item { margin-bottom: 16px; }
+        .met-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+        .met-value { font-size: 20px; font-weight: 700; color: var(--text); }
+        .met-value.lg { font-size: 28px; letter-spacing: -0.5px; }
+        .met-value.sm { font-size: 14px; font-weight: 500; }
+        .met-value.purple { color: #B8AEF0; }
+        .met-value.green  { color: var(--green); }
+        .met-value.teal   { color: var(--teal); }
+        .met-value.orange { color: var(--orange); }
+        .met-vs { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+        .ads-section { border-top: 1px solid var(--border); padding: 20px 28px 24px; }
+        .ads-heading { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+        td { font-size: 13px; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        td.bold   { font-weight: 600; }
+        td.green  { color: var(--green); font-weight: 600; }
+        td.orange { color: var(--orange); font-weight: 600; }
+        td.muted  { color: var(--text-muted); }
+
+        .chip { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+        .chip-best { background: rgba(74,222,128,0.15); color: var(--green); }
+        .chip-vol  { background: rgba(161,161,170,0.15); color: var(--purple-light); }
+        .chip-warn { background: rgba(251,146,60,0.15); color: var(--orange); }
+
+        .note-box { margin: 0 28px 20px; padding: 12px 16px; background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.25); border-radius: 10px; font-size: 12px; color: var(--text-muted); }
+        .note-box b { color: var(--teal); }
+        .note-box.warn { background: rgba(251,146,60,0.06); border: 1px solid rgba(251,146,60,0.25); }
+        .note-box.warn b { color: var(--orange); }
+
+        .ad-link { color: #B8AEF0; text-decoration: none; border-bottom: 1px dotted rgba(184,174,240,0.5); }
+        .ad-link:hover { border-bottom-style: solid; }
+
+        .footer { text-align: center; padding: 28px 56px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+        .footer span { color: #B8AEF0; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="avatar"></div>
+    <div class="header-text">
+        <h1>Gio Estética Avançada (Rochdale)</h1>
+        <h2>Relatório de Marketing Digital — MKBZ</h2>
+        <div class="period-tag">Resultados de Novembro / 2026</div>
+    </div>
+</div>
+
+<div class="overview">
+    <div class="ov-item ov-purple">
+        <div class="ov-label">Investimento Total</div>
+        <div class="ov-value">R$ 4.353,86</div>
+        <div class="ov-sub"><span class="delta d-pos">-15,9%</span> vs. outubro</div>
+    </div>
+    <div class="ov-item ov-green">
+        <div class="ov-label">Conversas (WhatsApp)</div>
+        <div class="ov-value">320</div>
+        <div class="ov-sub"><span class="delta d-neg">-23,4%</span> vs. outubro</div>
+    </div>
+    <div class="ov-item">
+        <div class="ov-label">Leads (Site)</div>
+        <div class="ov-value">86</div>
+        <div class="ov-sub"><span class="delta d-pos">estável</span> vs. outubro (86)</div>
+    </div>
+    <div class="ov-item ov-teal">
+        <div class="ov-label">Cliques no Link (Grupo VIP)</div>
+        <div class="ov-value">5.474</div>
+        <div class="ov-sub">campanha ampliada ao longo do mês</div>
+    </div>
+    <div class="ov-item ov-orange">
+        <div class="ov-label">Alcance</div>
+        <div class="ov-value">83.800</div>
+        <div class="ov-sub"><span class="delta d-neg">-28,3%</span> vs. outubro</div>
+    </div>
+</div>
+
+<div class="content">
+
+    <div class="section-header">
+        <h3>Performance</h3>
+        <div class="badge badge-perf">Conversão</div>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="note-box"><b>Sobre o mês:</b> nenhuma campanha de Branding (posts de reconhecimento/visitas ao perfil) rodou em novembro — todo o orçamento foi direcionado para as 5 campanhas de performance abaixo, incluindo a ampliação da campanha do Grupo VIP de Black Friday, que foi a que mais investiu depois das campanhas de conversa/lead.</div>
+
+    <!-- CAMPANHA CBO -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[ENG] [CBO] 07.10</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;|&nbsp; 14 criativos cadastrados, 4 com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-perf">Performance</div>
+                <div class="badge badge-off">Ativo</div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Período e Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Período de Veiculação</div>
+                    <div class="met-value sm">01/11/2026 — 30/11/2026</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 745,35</div>
+                    <div class="met-vs"><span class="delta d-pos">-45,4%</span> vs. R$1.365,36 de outubro</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM · Cliques no Link</div>
+                    <div class="met-value sm">R$ 29,18 &nbsp;·&nbsp; 251 cliques</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">25.544</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">11.230</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR</div>
+                    <div class="met-value sm">2,67%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados de Performance</div>
+                <div class="met-item">
+                    <div class="met-label">Conversas Geradas</div>
+                    <div class="met-value lg orange">141</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Custo por Conversa</div>
+                    <div class="met-value orange">R$ 5,29</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Melhor eficiência</div>
+                    <div class="met-value sm">Depilação Gio (v1) &nbsp;·&nbsp; R$4,14 / conversa</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conv.</th><th>CTR</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DU3MipxAGXy/" target="_blank">AD — Harmonização começa na análise (v2)</a> <span class="chip chip-vol">Mais Conversas</span></td>
+                        <td>R$ 322,32</td><td class="green">62</td><td class="orange">R$ 5,20</td><td>3,10%</td><td>9.848</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DU3M188ADIe/" target="_blank">AD — Harmonização começa na análise (v1)</a></td>
+                        <td>R$ 318,00</td><td class="green">55</td><td class="orange">R$ 5,78</td><td>2,57%</td><td>10.001</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DUtfShVAB0T/" target="_blank">AD — Depilação Gio (v1)</a> <span class="chip chip-best">Melhor CPL</span></td>
+                        <td>R$ 62,10</td><td class="green">15</td><td class="green">R$ 4,14</td><td>2,11%</td><td>3.461</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DUtfo7ZAFAt/" target="_blank">AD — Depilação Gio (v2)</a></td>
+                        <td>R$ 42,93</td><td class="green">9</td><td class="orange">R$ 4,77</td><td>2,10%</td><td>2.234</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAMPANHA WPP -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[ENG][WPP] [Ads L1] — Adv+</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;|&nbsp; 15 criativos cadastrados, 5 com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-perf">Performance</div>
+                <div class="badge badge-off">Ativo</div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Período e Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Período de Veiculação</div>
+                    <div class="met-value sm">01/11/2026 — 30/11/2026</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 892,79</div>
+                    <div class="met-vs"><span class="delta d-pos">-30,0%</span> vs. R$1.275,33 de outubro</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM · Cliques no Link</div>
+                    <div class="met-value sm">R$ 30,22 &nbsp;·&nbsp; 275 cliques</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">29.541</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">15.342</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR</div>
+                    <div class="met-value sm">1,97%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados de Performance</div>
+                <div class="met-item">
+                    <div class="met-label">Conversas Geradas</div>
+                    <div class="met-value lg green">129</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Custo por Conversa</div>
+                    <div class="met-value green">R$ 6,92</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Melhor eficiência</div>
+                    <div class="met-value sm">AD08 — Harmonização Glútea &nbsp;·&nbsp; R$4,41 / conversa</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conv.</th><th>CTR</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DaDpaN5AVnv/" target="_blank">AD11 — Volumização</a> <span class="chip chip-vol">Mais Conversas</span></td>
+                        <td>R$ 699,11</td><td class="green">102</td><td class="orange">R$ 6,85</td><td>1,87%</td><td>23.481</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DaDpacyg_BT/" target="_blank">AD10 — O que ninguém te conta</a></td>
+                        <td>R$ 108,67</td><td class="green">11</td><td class="orange">R$ 9,88</td><td>2,47%</td><td>3.196</td>
+                    </tr>
+                    <tr>
+                        <td class="bold">AD08 — Harmonização Glútea <span class="chip chip-best">Melhor CPL</span></td>
+                        <td>R$ 70,61</td><td class="green">16</td><td class="green">R$ 4,41</td><td>2,51%</td><td>2.431</td>
+                    </tr>
+                    <tr>
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DaDpaA1gVb9/" target="_blank">AD07 — Quando eu era mais jovem eu tinha bumbum</a></td>
+                        <td class="muted">R$ 7,30</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0,00%</td><td class="muted">199</td>
+                    </tr>
+                    <tr>
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DaDpaE-g3UK/" target="_blank">AD09 — Treino Pesado</a></td>
+                        <td class="muted">R$ 7,10</td><td class="muted">—</td><td class="muted">—</td><td class="muted">1,71%</td><td class="muted">234</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAMPANHA LP-HG -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[Leads][Lp-HG] [Ads L1] — Adv+</div>
+                <div class="camp-sub">Campanha · Meta Ads → Formulário no site &nbsp;|&nbsp; Objetivo: Leads &nbsp;|&nbsp; 15 criativos cadastrados, 5 com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-perf">Performance</div>
+                <div class="badge badge-off">Ativo</div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Período e Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Período de Veiculação</div>
+                    <div class="met-value sm">01/11/2026 — 30/11/2026</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 1.067,39</div>
+                    <div class="met-vs">Praticamente igual a outubro (R$1.067,32) — orçamento mantido estável</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM · Cliques no Link</div>
+                    <div class="met-value sm">R$ 45,61 &nbsp;·&nbsp; 586 cliques</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">23.401</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">13.406</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR</div>
+                    <div class="met-value sm">4,15%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados de Performance</div>
+                <div class="met-item">
+                    <div class="met-label">Leads Gerados</div>
+                    <div class="met-value lg teal">86</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Custo por Lead</div>
+                    <div class="met-value teal">R$ 12,41</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Melhor eficiência</div>
+                    <div class="met-value sm">AD11 — Volumização — Cópia &nbsp;·&nbsp; R$10,58 / lead</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Leads</th><th>Custo / Lead</th><th>CTR</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DdFO6nigRay/" target="_blank">AD11 — Volumização — Cópia</a> <span class="chip chip-best">Melhor CPL</span> <span class="chip chip-vol">Mais Leads</span></td>
+                        <td>R$ 708,97</td><td class="green">67</td><td class="green">R$ 10,58</td><td>4,47%</td><td>15.225</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DdFO6E8gMDi/" target="_blank">AD08 — Harmonização Glútea — Cópia</a></td>
+                        <td>R$ 169,97</td><td class="green">10</td><td class="orange">R$ 17,00</td><td>2,96%</td><td>5.533</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DdFO6PhAE99/" target="_blank">AD10 — O que ninguém te conta — Cópia</a></td>
+                        <td>R$ 167,11</td><td class="green">9</td><td class="orange">R$ 18,57</td><td>5,05%</td><td>2.295</td>
+                    </tr>
+                    <tr>
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DdFO54CAeIm/" target="_blank">AD07 — Quando eu era mais jovem eu tinha bumbum — Cópia</a></td>
+                        <td class="muted">R$ 16,78</td><td class="muted">—</td><td class="muted">—</td><td class="muted">3,11%</td><td class="muted">289</td>
+                    </tr>
+                    <tr>
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DdFO6UjglDb/" target="_blank">AD09 — Treino Pesado — Cópia</a></td>
+                        <td class="muted">R$ 4,56</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0,00%</td><td class="muted">59</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAMPANHA VERÃO -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[Campanha Verão] - [eng][WPP] - Adv+</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;|&nbsp; 7 criativos ativos, todos com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-perf">Performance</div>
+                <div class="badge badge-off">Ativo</div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Período e Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Período de Veiculação</div>
+                    <div class="met-value sm">01/11/2026 — 30/11/2026</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 1.043,66</div>
+                    <div class="met-vs">Campanha rodou mês inteiro em novembro (em outubro só 05/10—31/10, R$1.139,65)</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM · Cliques no Link</div>
+                    <div class="met-value sm">R$ 39,05 &nbsp;·&nbsp; 211 cliques</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">26.729</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">9.181</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR</div>
+                    <div class="met-value sm">1,64%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados de Performance</div>
+                <div class="met-item">
+                    <div class="met-label">Conversas Geradas</div>
+                    <div class="met-value lg orange">47</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Custo por Conversa</div>
+                    <div class="met-value orange">R$ 22,21</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Melhor eficiência</div>
+                    <div class="met-value sm">AD07 — Comeu muito no inverno? &nbsp;·&nbsp; R$17,20 / conversa</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conv.</th><th>CTR</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeIWFf0Ai2V/" target="_blank">AD04 — A roupa não apertou.</a> <span class="chip chip-vol">Mais Conversas</span></td>
+                        <td>R$ 516,96</td><td class="green">24</td><td class="orange">R$ 21,54</td><td>2,02%</td><td>12.342</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeIWF4WA8x_/" target="_blank">AD07 — Comeu muito no inverno?</a> <span class="chip chip-best">Melhor CPL</span></td>
+                        <td>R$ 189,21</td><td class="green">11</td><td class="green">R$ 17,20</td><td>1,22%</td><td>5.426</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeIWDzzA8sl/" target="_blank">AD03 — O corpo que você quer</a></td>
+                        <td>R$ 161,19</td><td class="green">9</td><td class="orange">R$ 17,91</td><td>1,55%</td><td>3.816</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeIWEzngNCB/" target="_blank">AD06 — Eu amo mimar a minha eu do futuro.</a></td>
+                        <td>R$ 62,60</td><td class="green">1</td><td class="orange">R$ 62,60</td><td>1,57%</td><td>1.469</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DeIWKNJAfrG/" target="_blank">AD01 — O efeito verão precisa começar agora.</a></td>
+                        <td>R$ 60,43</td><td class="green">2</td><td class="orange">R$ 30,22</td><td>1,38%</td><td>1.597</td>
+                    </tr>
+                    <tr>
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DeIWFwvA2Su/" target="_blank">AD05 — O que acontece com seu corpo no verão</a></td>
+                        <td class="muted">R$ 27,12</td><td class="muted">—</td><td class="muted">—</td><td class="muted">1,25%</td><td class="muted">1.040</td>
+                    </tr>
+                    <tr>
+                        <td class="muted"><a class="ad-link" href="https://www.instagram.com/p/DeIWEFDAFpZ/" target="_blank">AD02 — O corpo em alta mudou.</a></td>
+                        <td class="muted">R$ 26,15</td><td class="muted">—</td><td class="muted">—</td><td class="muted">0,58%</td><td class="muted">1.039</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CAMPANHA BLACK GIO VIP -->
+    <div class="campaign-card">
+        <div class="camp-header">
+            <div>
+                <div class="camp-title">[Black GIO 2026] [TRAF] Grupo VIP</div>
+                <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Cliques no link (entrada no Grupo VIP) &nbsp;|&nbsp; 5 criativos ativos, todos com veiculação</div>
+            </div>
+            <div class="camp-badges">
+                <div class="badge badge-perf">Performance</div>
+                <div class="badge badge-pause">Pausada</div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="met-col">
+                <div class="met-col-title">Período e Investimento</div>
+                <div class="met-item">
+                    <div class="met-label">Período de Veiculação</div>
+                    <div class="met-value sm">01/11/2026 — 30/11/2026 (pausada ao fim da ação de Black Friday)</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Valor Investido</div>
+                    <div class="met-value lg purple">R$ 604,67</div>
+                    <div class="met-vs">Em outubro rodou só 4 dias (27—31/10, R$48,48) — mês inteiro agora</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CPM</div>
+                    <div class="met-value sm">R$ 2,70</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Alcance e Impressões</div>
+                <div class="met-item">
+                    <div class="met-label">Impressões</div>
+                    <div class="met-value lg">224.346</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Alcance</div>
+                    <div class="met-value">47.884</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">CTR</div>
+                    <div class="met-value sm">1,49%</div>
+                </div>
+            </div>
+            <div class="met-col">
+                <div class="met-col-title">Resultados de Performance</div>
+                <div class="met-item">
+                    <div class="met-label">Cliques Gerados</div>
+                    <div class="met-value lg teal">4.151</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Custo por Clique</div>
+                    <div class="met-value teal">R$ 0,15</div>
+                </div>
+                <div class="met-item">
+                    <div class="met-label">Melhor eficiência</div>
+                    <div class="met-value sm">AD03 — Feed Tratamento há tempos &nbsp;·&nbsp; R$0,14 / clique</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ads-section">
+            <div class="ads-heading">Detalhamento por Criativo</div>
+            <table>
+                <thead>
+                    <tr><th>Criativo</th><th>Investido</th><th>Cliques</th><th>Custo / Clique</th><th>CTR</th><th>Impressões</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAYo1mATSn/" target="_blank">AD01 — Feed Quer receber as ofertas</a> <span class="chip chip-vol">Mais Cliques</span></td>
+                        <td>R$ 176,39</td><td class="green">1.244</td><td class="green">R$ 0,14</td><td>1,55%</td><td>63.215</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAYrSRAnxf/" target="_blank">AD03 — Feed Tratamento há tempos</a> <span class="chip chip-best">Melhor custo/clique</span></td>
+                        <td>R$ 157,46</td><td class="green">1.111</td><td class="green">R$ 0,14</td><td>1,39%</td><td>65.723</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAYsUXAKnK/" target="_blank">AD04 — Feed 3 semanas de ofertas</a></td>
+                        <td>R$ 141,39</td><td class="green">935</td><td class="green">R$ 0,15</td><td>1,55%</td><td>48.086</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAYqKkAPZW/" target="_blank">AD02 — Feed A maior Black da GIO</a></td>
+                        <td>R$ 111,33</td><td class="green">739</td><td class="green">R$ 0,15</td><td>1,31%</td><td>46.265</td>
+                    </tr>
+                    <tr>
+                        <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfAYvzDA3y9/" target="_blank">AD05 — Carrossel Luana</a></td>
+                        <td>R$ 18,10</td><td class="green">122</td><td class="green">R$ 0,15</td><td>9,46%</td><td>1.057</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    Relatório gerado por <span>Arrive In Digital</span> &nbsp;·&nbsp; Período: Novembro 2026 &nbsp;·&nbsp; Dados: Meta Ads Manager
+</div>
+
+</body>
+</html>
