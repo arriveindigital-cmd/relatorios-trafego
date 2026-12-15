@@ -122,7 +122,7 @@
 
 <div class="content">
 
-    <div class="note-box warn"><b>Taxa de no-show alta:</b> dos 18 agendamentos do mês, 6 não compareceram — 33,3%. É 1 em cada 3 agendamentos perdidos, o maior ponto de vazamento do funil. Vale olhar confirmação/lembrete de horário antes de otimizar mais o topo (tráfego).</div>
+    <div class="note-box warn"><b>Taxa de no-show alta:</b> dos 18 agendamentos do mês, 6 não compareceram — 33,3%, sendo 1 do site e 5 do WhatsApp (detalhe por canal mais abaixo). É o maior ponto de vazamento do funil. Vale olhar confirmação/lembrete de horário antes de otimizar mais o topo (tráfego).</div>
 
     <div class="section-header">
         <h3>Funil Completo</h3>
@@ -152,61 +152,95 @@
     </div>
 
     <div class="section-header">
-        <h3>O que aconteceu com os 12 Atendimentos Realizados</h3>
+        <h3>O que aconteceu com os 12 Atendimentos Realizados (por origem)</h3>
         <div class="section-line"></div>
     </div>
 
     <div class="card">
         <table>
             <thead>
-                <tr><th>Desfecho</th><th>Pacientes</th><th>Sessões/Planos</th><th>% dos realizados</th></tr>
+                <tr><th>Desfecho</th><th>Origem</th><th>Pacientes</th><th>Sessões/Planos</th></tr>
             </thead>
             <tbody>
                 <tr>
-                    <td class="bold">Só consulta (sem conversão extra)</td><td>8</td><td class="muted">—</td><td>66,7%</td>
+                    <td class="bold">Só consulta (sem conversão extra)</td><td>Site (Form LP)</td><td>3</td><td class="muted">—</td>
                 </tr>
                 <tr>
-                    <td class="bold">Avulso (sessão extra avulsa)</td><td>2</td><td>4 sessões (1 + 3)</td><td>16,7%</td>
+                    <td class="bold">Só consulta (sem conversão extra)</td><td>WhatsApp</td><td>5</td><td class="muted">—</td>
                 </tr>
                 <tr>
-                    <td class="bold">Tratamento (pacote fechado)</td><td>2</td><td>2 pacotes</td><td>16,7%</td>
+                    <td class="bold">Avulso (sessão extra avulsa)</td><td>Site (Form LP)</td><td>1</td><td>3 sessões</td>
                 </tr>
                 <tr>
-                    <td class="bold">Total realizados</td><td class="bold">12</td><td class="muted">—</td><td class="bold">100%</td>
+                    <td class="bold">Avulso (sessão extra avulsa)</td><td>WhatsApp</td><td>1</td><td>1 sessão</td>
+                </tr>
+                <tr>
+                    <td class="bold">Tratamento (pacote de 10 semanas)</td><td>Site (Form LP)</td><td>1</td><td>1 pacote</td>
+                </tr>
+                <tr>
+                    <td class="bold">Tratamento (pacote de 10 semanas)</td><td>WhatsApp</td><td>1</td><td>1 pacote</td>
+                </tr>
+                <tr>
+                    <td class="bold">Total realizados</td><td class="muted">Site 5 + WhatsApp 7</td><td class="bold">12</td><td class="muted">—</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
     <div class="section-header">
-        <h3>Faturamento por Tipo de Serviço</h3>
+        <h3>Funil por Canal</h3>
         <div class="section-line"></div>
     </div>
 
     <div class="card">
         <table>
             <thead>
-                <tr><th>Serviço</th><th>Quantidade</th><th>Valor Unitário</th><th>Faturamento</th></tr>
+                <tr><th>Canal</th><th>Contatos</th><th>Agendamentos</th><th>No-show</th><th>Taxa no-show</th><th>Realizados</th><th>Fechamentos pagos</th></tr>
             </thead>
             <tbody>
                 <tr>
-                    <td class="bold">Consulta (todos os 12 atendimentos)</td><td>12</td><td>R$ 150,00</td><td>R$ 1.800,00</td>
+                    <td class="bold">Site (Form LP)</td><td>27</td><td>6</td><td class="red">1</td><td class="red">16,7%</td><td class="green">5</td><td class="green">2</td>
                 </tr>
                 <tr>
-                    <td class="bold">Avulso (sessões extras)</td><td>4 sessões</td><td>R$ 260,00</td><td>R$ 1.040,00</td>
+                    <td class="bold">WhatsApp</td><td>89</td><td>12</td><td class="red">5</td><td class="red">41,7%</td><td class="green">7</td><td class="green">2</td>
                 </tr>
                 <tr>
-                    <td class="bold">Tratamento (pacote fechado)</td><td>2</td><td>R$ 2.600,00</td><td class="green">R$ 5.200,00</td>
+                    <td class="bold">Total</td><td class="bold">116</td><td class="bold">18</td><td class="bold red">6</td><td class="bold red">33,3%</td><td class="bold green">12</td><td class="bold green">4</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="note-box warn"><b>No-show muito mais alto no WhatsApp:</b> 41,7% dos agendamentos do WhatsApp não aparecem, contra 16,7% do site. O WhatsApp traz quase 3x mais contatos e agendamentos que o site, mas quase metade se perde antes mesmo de chegar — vale reforçar confirmação de horário especificamente nesse canal.</div>
+
+    <div class="section-header">
+        <h3>Faturamento por Tipo de Serviço e Canal</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Serviço</th><th>Site (Form LP)</th><th>WhatsApp</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">Consulta (R$150 cada)</td><td>5 × R$150 = R$ 750,00</td><td>7 × R$150 = R$ 1.050,00</td><td>R$ 1.800,00</td>
                 </tr>
                 <tr>
-                    <td class="bold">Total</td><td class="muted">—</td><td class="muted">—</td><td class="bold green">R$ 8.040,00</td>
+                    <td class="bold">Avulso (R$260/sessão)</td><td>3 sessões = R$ 780,00</td><td>1 sessão = R$ 260,00</td><td>R$ 1.040,00</td>
+                </tr>
+                <tr>
+                    <td class="bold">Tratamento (R$2.600)</td><td>1 = R$ 2.600,00</td><td>1 = R$ 2.600,00</td><td>R$ 5.200,00</td>
+                </tr>
+                <tr>
+                    <td class="bold">Total</td><td class="bold green">R$ 4.130,00</td><td class="bold green">R$ 3.910,00</td><td class="bold green">R$ 8.040,00</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
     <div class="section-header">
-        <h3>CAC e ROAS</h3>
+        <h3>CAC e ROAS — Consolidado</h3>
         <div class="section-line"></div>
     </div>
 
@@ -240,6 +274,46 @@
             </tbody>
         </table>
     </div>
+
+    <div class="section-header">
+        <h3>CAC e ROAS por Canal</h3>
+        <div class="section-line"></div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr><th>Métrica</th><th>Site (Form LP)</th><th>WhatsApp</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="bold">Investido</td><td>R$ 577,28</td><td>R$ 583,25</td>
+                </tr>
+                <tr>
+                    <td class="bold">Faturamento</td><td class="green">R$ 4.130,00</td><td class="green">R$ 3.910,00</td>
+                </tr>
+                <tr>
+                    <td class="bold">ROAS</td><td class="green">7,15x</td><td class="orange">6,70x</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por contato</td><td>R$ 21,38</td><td>R$ 6,55</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por agendamento</td><td>R$ 96,21</td><td>R$ 48,60</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por atendimento realizado</td><td>R$ 115,46</td><td>R$ 83,32</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por fechamento pago (avulso+tratamento)</td><td>R$ 288,64</td><td>R$ 291,63</td>
+                </tr>
+                <tr>
+                    <td class="bold">CAC por tratamento fechado</td><td>R$ 577,28</td><td>R$ 583,25</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="note-box"><b>Leitura:</b> o WhatsApp é muito mais barato por contato (R$6,55 vs R$21,38) e por agendamento (R$48,60 vs R$96,21), mas perde boa parte dessa vantagem no no-show altíssimo (41,7%). Ainda assim, mesmo descontando isso, o custo por fechamento pago fica praticamente empatado entre os dois canais (R$288,64 site vs R$291,63 WhatsApp) — o site converte melhor quem chega, o WhatsApp traz volume mais barato. O ROAS do site (7,15x) é um pouco melhor que o do WhatsApp (6,70x), mas a diferença não é grande o bastante pra justificar realocar verba sem olhar mais meses.</div>
 
     <div class="note-box">O investimento de Meta Ads (R$1.160,53) é tratado aqui como custo de aquisição de todo o funil, já que os 18 agendamentos do mês vieram das campanhas de WhatsApp e Form LP — não há outro canal de aquisição ativo registrado em novembro.</div>
 
