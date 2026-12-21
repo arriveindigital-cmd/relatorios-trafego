@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Marketing — Dr. Rodrigo Pereira | 26/11 a 21/12/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #101012; --card: #18181B; --purple: #8B7FD6; --purple-light: #A78BFA;
+  --teal: #94A3B8; --green: #4ADE80; --orange: #FB923C; --red: #F87171;
+  --text: #F1F0FF; --text-muted: #8E8E96; --border: #27272A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; min-width: 900px; }
+.header { background: linear-gradient(135deg, #151517 0%, #1D1D20 40%, #151517 100%); padding: 24px 56px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.header::after { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(139,127,214,0.15) 0%, transparent 70%); pointer-events: none; }
+.avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--purple-light)); box-shadow: 0 0 0 4px rgba(139,127,214,0.2); }
+.header-text h1 { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+.header-text h2 { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+.header-text .period-tag { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: rgba(139,127,214,0.2); color: var(--purple-light); border: 1px solid rgba(139,127,214,0.3); }
+.overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+.ov-item { background: var(--card); padding: 24px 28px; }
+.ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+.ov-value { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+.ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.ov-purple .ov-value { color: var(--purple-light); } .ov-green .ov-value { color: var(--green); } .ov-teal .ov-value { color: var(--teal); } .ov-orange .ov-value { color: var(--orange); }
+.content { padding: 40px 56px 56px; }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.section-header h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.section-line { flex: 1; height: 1px; background: var(--border); }
+.badge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+.badge-perf { background: rgba(139,127,214,0.2); color: var(--purple-light); border: 1px solid rgba(139,127,214,0.35); }
+.badge-brand { background: rgba(148,163,184,0.15); color: var(--teal); border: 1px solid rgba(148,163,184,0.3); }
+.badge-off { background: rgba(142,142,150,0.12); color: var(--text-muted); border: 1px solid rgba(142,142,150,0.2); }
+.campaign-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+.camp-header { padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: linear-gradient(to right, rgba(139,127,214,0.08) 0%, transparent 100%); }
+.camp-header.brand-grad { background: linear-gradient(to right, rgba(148,163,184,0.07) 0%, transparent 100%); }
+.camp-title { font-size: 15px; font-weight: 700; color: #fff; }
+.camp-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.camp-badges { display: flex; gap: 8px; align-items: center; }
+.metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.met-col { padding: 24px 28px; border-right: 1px solid var(--border); }
+.met-col:last-child { border-right: none; }
+.met-col-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.met-col-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.met-item { margin-bottom: 16px; }
+.met-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+.met-value { font-size: 20px; font-weight: 700; color: var(--text); }
+.met-value.lg { font-size: 28px; letter-spacing: -0.5px; }
+.met-value.sm { font-size: 14px; font-weight: 500; }
+.met-value.purple { color: var(--purple-light); } .met-value.green { color: var(--green); } .met-value.teal { color: var(--teal); } .met-value.orange { color: var(--orange); }
+.ads-section { border-top: 1px solid var(--border); padding: 20px 28px 24px; }
+.ads-heading { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+td { font-size: 13px; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+td.bold { font-weight: 600; } td.green { color: var(--green); font-weight: 600; } td.orange { color: var(--orange); font-weight: 600; } td.muted { color: var(--text-muted); }
+.chip { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+.chip-best { background: rgba(74,222,128,0.15); color: var(--green); }
+.chip-vol { background: rgba(167,139,250,0.15); color: var(--purple-light); }
+.chip-warn { background: rgba(251,146,60,0.15); color: var(--orange); }
+.note-box { margin: 0 28px 20px; padding: 12px 16px; background: rgba(251,146,60,0.06); border: 1px solid rgba(251,146,60,0.25); border-radius: 10px; font-size: 12px; color: var(--text-muted); }
+.note-box b { color: var(--orange); }
+.ad-link { color: var(--purple-light); text-decoration: none; border-bottom: 1px dotted rgba(167,139,250,0.5); }
+.ad-link:hover { border-bottom-style: solid; }
+.footer { text-align: center; padding: 28px 56px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+.footer span { color: var(--purple-light); font-weight: 600; }
+</style></head><body>
+<div class="header"><div class="avatar"></div><div class="header-text"><h1>Dr. Rodrigo Pereira</h1><h2>Relatório de Marketing Digital</h2><div class="period-tag">26/11 a 21/12/2026</div></div></div>
+<div class="overview">
+  <div class="ov-item ov-purple"><div class="ov-label">Investimento (Meta Ads)</div><div class="ov-value">R$ 679,68</div><div class="ov-sub">26/11 a 21/12 (26 dias)</div></div>
+  <div class="ov-item ov-orange"><div class="ov-label">Leads (Contato)</div><div class="ov-value">9</div><div class="ov-sub">Custo por lead: R$ 44,59</div></div>
+  <div class="ov-item ov-teal"><div class="ov-label">Visitas ao Perfil</div><div class="ov-value">1.768</div><div class="ov-sub">2 posts impulsionados · R$ 0,16/visita</div></div>
+  <div class="ov-item "><div class="ov-label">Alcance</div><div class="ov-value">33.075</div><div class="ov-sub">48.108 impressões · freq. 1,45×</div></div>
+</div>
+<div class="content">
+
+  <div class="note-box"><b>Primeiro relatório deste cliente:</b> conta recém-iniciada em tráfego (campanha de leads criada em 01/12/2026, posts impulsionados desde 26/11/2026). Período coberto é desde o início da veiculação até hoje — ainda não há histórico anterior para comparar.</div>
+
+  <div class="section-header"><h3>Performance</h3><div class="badge badge-perf">Conversão</div><div class="section-line"></div></div>
+
+<div class="campaign-card">
+  <div class="camp-header"><div><div class="camp-title">[LEADS][SITE] - [Dr. Rodrigo Pereira][Hérnia de disco] - Dez26</div><div class="camp-sub">Campanha · Meta Ads | Objetivo: Leads (Contato via site/pixel) | 6 criativos ativos (Reels)</div></div>
+  <div class="camp-badges"><div class="badge badge-perf">Performance</div><div class="badge badge-off">Ativa</div></div></div>
+  <div class="metrics-grid">
+    <div class="met-col"><div class="met-col-title">Período e Investimento</div>
+      <div class="met-item"><div class="met-label">Período Analisado</div><div class="met-value sm">01/12/2026 — 21/12/2026</div></div>
+      <div class="met-item"><div class="met-label">Valor Investido</div><div class="met-value lg purple">R$ 401,30</div></div>
+      <div class="met-item"><div class="met-label">CPM · Cliques</div><div class="met-value sm">R$ 43,73 &nbsp;·&nbsp; 553 cliques</div></div></div>
+    <div class="met-col"><div class="met-col-title">Alcance e Impressões</div>
+      <div class="met-item"><div class="met-label">Impressões</div><div class="met-value lg">9.176</div></div>
+      <div class="met-item"><div class="met-label">Alcance</div><div class="met-value">3.926</div></div>
+      <div class="met-item"><div class="met-label">Frequência · CTR (link)</div><div class="met-value sm">2,34× &nbsp;·&nbsp; 4,37%</div></div></div>
+    <div class="met-col"><div class="met-col-title">Resultados de Performance</div>
+      <div class="met-item"><div class="met-label">Leads (Contato)</div><div class="met-value lg orange">9</div></div>
+      <div class="met-item"><div class="met-label">Custo por Lead (média)</div><div class="met-value orange">R$ 44,59</div></div>
+      <div class="met-item"><div class="met-label">Melhor eficiência</div><div class="met-value sm">AD06 Você sente uma dor (ciático) &nbsp;·&nbsp; R$23,83/lead</div></div></div>
+  </div>
+  <div class="ads-section"><div class="ads-heading">Detalhamento por Criativo (6 ativos)</div>
+  <table><thead><tr><th>Criativo</th><th>Investido</th><th>Leads</th><th>Custo / Lead</th><th>CTR (link)</th><th>Impressões</th></tr></thead><tbody>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgdaF5UgU-y/" target="_blank" rel="noopener">AD06 — Você sente uma dor (ciático)</a> <span class="chip chip-best">Mais leads · Melhor custo</span></td><td>R$ 119,13</td><td class="green">5</td><td class="green">R$ 23,83</td><td>2,52%</td><td>3.218</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgdaCGHga18/" target="_blank" rel="noopener">AD03 — Hérnia de disco e repouso na cama</a></td><td>R$ 111,07</td><td class="green">2</td><td class="orange">R$ 55,54</td><td>7,57%</td><td>1.665</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgdapHLAcc8/" target="_blank" rel="noopener">AD01 — Pratico atividade física</a></td><td>R$ 28,75</td><td class="green">1</td><td class="orange">R$ 28,75</td><td>3,58%</td><td>587</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgdaC7HAy03/" target="_blank" rel="noopener">AD04 — Um único exame</a></td><td>R$ 75,04</td><td class="green">1</td><td class="orange">R$ 75,04</td><td>2,48%</td><td>2.424</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgdaDlEg2ML/" target="_blank" rel="noopener">AD05 — Foi assim (repouso prolongado)</a></td><td>R$ 39,18</td><td class="muted">0</td><td class="muted">—</td><td>10,27%</td><td>740</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgdaA5NALFd/" target="_blank" rel="noopener">AD02 — Qual o seu tipo de hérnia</a></td><td>R$ 28,13</td><td class="muted">0</td><td class="muted">—</td><td>6,83%</td><td>542</td></tr>
+  </tbody></table></div>
+</div>
+
+  <div class="section-header" style="margin-top:40px;"><h3>Branding</h3><div class="badge badge-brand">Reconhecimento</div><div class="section-line"></div></div>
+
+<div class="campaign-card">
+  <div class="camp-header brand-grad"><div><div class="camp-title">Posts impulsionados — Visitas ao Perfil do Instagram</div><div class="camp-sub">Objetivo: Visitas ao Perfil · 26/11/2026 — 21/12/2026</div></div>
+  <div class="camp-badges"><div class="badge badge-brand">Branding</div><div class="badge badge-off">Ativo</div></div></div>
+  <div class="ads-section" style="border-top:none"><table><thead><tr><th>Post</th><th>Investido</th><th>Visitas ao Perfil</th><th>Custo / Visita</th><th>CTR (link)</th><th>Impressões</th></tr></thead><tbody>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgOHjLigkxS/" target="_blank" rel="noopener">Sim, a hérnia de disco pode…</a> <span class="chip chip-best">Melhor custo/visita</span></td><td>R$ 138,97</td><td>1.431</td><td class="green">R$ 0,10</td><td>8,51%</td><td>18.378</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgOAu9vAPrW/" target="_blank" rel="noopener">Quem tem hérnia de disco não…</a></td><td>R$ 139,41</td><td>337</td><td class="orange">R$ 0,41</td><td>1,72%</td><td>20.554</td></tr>
+  </tbody></table></div>
+</div>
+
+</div>
+<div class="footer">Relatório gerado por <span>Arrive In Digital</span> &nbsp;·&nbsp; Período: 26/11 a 21/12/2026 &nbsp;·&nbsp; Dados: Meta Ads Manager</div>
+</body></html>
