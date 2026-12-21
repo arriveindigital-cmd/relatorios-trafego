@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório de Tráfego — Dra. Fabi Speciale | Novembro 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101012;
+      --card: #18181B;
+      --purple: #52525B;
+      --purple-light: #A1A1AA;
+      --teal: #94A3B8;
+      --green: #4ADE80;
+      --orange: #FB923C;
+      --red: #F87171;
+      --text: #F1F0FF;
+      --text-muted: #8E8E96;
+      --border: #27272A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, sans-serif;
+      line-height: 1.6;
+      min-width: 900px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #151517 0%, #1D1D20 40%, #151517 100%);
+      padding: 24px 56px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(139,127,214,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8B7FD6, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(139,127,214,0.2);
+    }
+    .header-text h1 { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .header-text h2 { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+    .header-text .period-tag {
+      display: inline-block; margin-top: 6px;
+      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+      background: rgba(139,127,214,0.2); color: #B8AEF0;
+      border: 1px solid rgba(139,127,214,0.3);
+    }
+
+    .overview {
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);
+    }
+    .ov-item { background: var(--card); padding: 24px 18px; }
+    .ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+    .ov-value { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .ov-purple .ov-value { color: #B8AEF0; }
+    .ov-green .ov-value { color: var(--green); }
+    .ov-teal .ov-value { color: var(--teal); }
+    .ov-orange .ov-value { color: var(--orange); }
+    .ov-pending .ov-value { color: var(--text-muted); }
+
+    .content { padding: 40px 56px 56px; }
+
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .section-header h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .section-line { flex: 1; height: 1px; background: var(--border); }
+
+    .badge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+    .badge-perf { background: rgba(139,127,214,0.2); color: #B8AEF0; border: 1px solid rgba(139,127,214,0.35); }
+    .badge-active { background: rgba(74,222,128,0.12); color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
+    .badge-new { background: rgba(148,163,184,0.12); color: var(--teal); border: 1px solid rgba(148,163,184,0.3); }
+    .badge-google { background: rgba(251,146,60,0.14); color: var(--orange); border: 1px solid rgba(251,146,60,0.3); }
+
+    .campaign-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+    .camp-header {
+      padding: 20px 28px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, rgba(139,127,214,0.08) 0%, transparent 100%);
+    }
+    .camp-header.google-grad { background: linear-gradient(to right, rgba(251,146,60,0.08) 0%, transparent 100%); }
+    .camp-title { font-size: 15px; font-weight: 700; color: #fff; }
+    .camp-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .camp-badges { display: flex; gap: 8px; align-items: center; }
+
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+    .met-col { padding: 24px 28px; border-right: 1px solid var(--border); }
+    .met-col:last-child { border-right: none; }
+    .met-col-title {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--text-muted); font-weight: 700; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .met-col-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .met-item { margin-bottom: 16px; }
+    .met-item:last-child { margin-bottom: 0; }
+    .met-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+    .met-value { font-size: 20px; font-weight: 700; color: var(--text); }
+    .met-value.lg { font-size: 28px; letter-spacing: -0.5px; }
+    .met-value.sm { font-size: 14px; font-weight: 500; }
+    .met-value.purple { color: #B8AEF0; }
+    .met-value.green { color: var(--green); }
+    .met-value.orange { color: var(--orange); }
+
+    .ads-section { border-top: 1px solid var(--border); padding: 20px 28px 24px; }
+    .ads-heading { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    td { font-size: 13px; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    td.bold { font-weight: 600; }
+    td.green { color: var(--green); font-weight: 600; }
+    td.orange { color: var(--orange); font-weight: 600; }
+    td.muted, tr.muted td { color: var(--text-muted); }
+    tr.muted .ad-link { color: var(--text-muted); border-bottom-color: rgba(142,142,150,0.4); }
+
+    .chip { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+    .chip-best { background: rgba(74,222,128,0.15); color: var(--green); }
+    .chip-vol { background: rgba(161,161,170,0.15); color: var(--purple-light); }
+
+    .note-box { margin: 0 0 20px; padding: 12px 16px; background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.25); border-radius: 10px; font-size: 12px; color: var(--text-muted); }
+    .note-box b { color: var(--teal); }
+    .note-box.warn { background: rgba(251,146,60,0.06); border-color: rgba(251,146,60,0.25); }
+    .note-box.warn b { color: var(--orange); }
+
+    .ad-link { color: #B8AEF0; text-decoration: none; border-bottom: 1px dotted rgba(184,174,240,0.5); }
+    .ad-link:hover { border-bottom-style: solid; }
+
+    .footer { text-align: center; padding: 28px 56px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+    .footer span { color: #B8AEF0; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="avatar"></div>
+  <div class="header-text">
+    <h1>Dra. Fabi Speciale</h1>
+    <h2>Relatório de Tráfego Pago — Speciale Saúde</h2>
+    <div class="period-tag">Meta Ads + Google Ads: Novembro/2026 (01/11 — 30/11)</div>
+  </div>
+</div>
+
+<div class="overview">
+  <div class="ov-item ov-purple">
+    <div class="ov-label">Investimento Meta</div>
+    <div class="ov-value">R$ 876,35</div>
+    <div class="ov-sub">2 campanhas com gasto</div>
+  </div>
+  <div class="ov-item ov-pending">
+    <div class="ov-label">Investimento Google</div>
+    <div class="ov-value">—</div>
+    <div class="ov-sub">Aguardando dados</div>
+  </div>
+  <div class="ov-item ov-green">
+    <div class="ov-label">Conversas (WhatsApp)</div>
+    <div class="ov-value">106</div>
+    <div class="ov-sub">Meta Ads · R$8,27 custo médio</div>
+  </div>
+  <div class="ov-item ov-pending">
+    <div class="ov-label">Conversões Google</div>
+    <div class="ov-value">—</div>
+    <div class="ov-sub">Aguardando dados</div>
+  </div>
+  <div class="ov-item ov-teal">
+    <div class="ov-label">Cliques no Link</div>
+    <div class="ov-value">229</div>
+    <div class="ov-sub">Meta Ads · CTR (link) 0,94%</div>
+  </div>
+  <div class="ov-item ov-orange">
+    <div class="ov-label">Alcance (Meta)</div>
+    <div class="ov-value">10.635</div>
+    <div class="ov-sub">24.469 impressões no mês</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section-header">
+    <h3>Performance — Meta Ads</h3>
+    <div class="badge badge-perf">Conversão</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- CAMPANHA PACIENTES LOCAL -->
+  <div class="campaign-card">
+    <div class="camp-header">
+      <div>
+        <div class="camp-title">[Leads] [WPP] - Pacientes Local - Adv+</div>
+        <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;|&nbsp; 9 criativos com veiculação</div>
+      </div>
+      <div class="camp-badges">
+        <div class="badge badge-active">Ativa</div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="met-col">
+        <div class="met-col-title">Investimento</div>
+        <div class="met-item">
+          <div class="met-label">Valor Investido</div>
+          <div class="met-value lg purple">R$ 655,34</div>
+        </div>
+        <div class="met-item">
+          <div class="met-label">CPM · Cliques no Link</div>
+          <div class="met-value sm">R$ 35,99 &nbsp;·&nbsp; 172 cliques</div>
+        </div>
+      </div>
+      <div class="met-col">
+        <div class="met-col-title">Alcance e Impressões</div>
+        <div class="met-item">
+          <div class="met-label">Impressões</div>
+          <div class="met-value lg">18.207</div>
+        </div>
+        <div class="met-item">
+          <div class="met-label">Alcance</div>
+          <div class="met-value">9.350</div>
+        </div>
+        <div class="met-item">
+          <div class="met-label">CTR (link)</div>
+          <div class="met-value sm">0,94%</div>
+        </div>
+      </div>
+      <div class="met-col">
+        <div class="met-col-title">Resultados</div>
+        <div class="met-item">
+          <div class="met-label">Conversas Geradas</div>
+          <div class="met-value lg orange">74</div>
+        </div>
+        <div class="met-item">
+          <div class="met-label">Custo por Conversa</div>
+          <div class="met-value orange">R$ 8,86</div>
+        </div>
+      </div>
+    </div>
+    <div class="ads-section">
+      <div class="ads-heading">Detalhamento por Criativo</div>
+      <table>
+        <thead>
+          <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conversa</th><th>Cliques (link)</th><th>Impressões</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DdZimuZAFEv/" target="_blank">AD05 — Fez exame e apareceu...</a> <span class="chip chip-vol">Mais Conversas</span></td>
+            <td>R$ 432,56</td><td class="green">45</td><td class="orange">R$ 9,61</td><td>105</td><td>12.621</td>
+          </tr>
+          <tr>
+            <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DdHo-JugzLY/" target="_blank">AD03 — Caso cirúrgico</a></td>
+            <td>R$ 114,96</td><td class="green">13</td><td class="orange">R$ 8,84</td><td>30</td><td>2.496</td>
+          </tr>
+          <tr>
+            <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DdHo7rdADrf/" target="_blank">AD01 — Atenção, tenho um convite</a> <span class="chip chip-best">Melhor Custo</span></td>
+            <td>R$ 23,22</td><td class="green">6</td><td class="green">R$ 3,87</td><td>11</td><td>896</td>
+          </tr>
+          <tr>
+            <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfzmFL8gk1z/" target="_blank">AD09 — Ela voltou a sorrir</a></td>
+            <td>R$ 36,14</td><td class="green">5</td><td class="orange">R$ 7,23</td><td>10</td><td>778</td>
+          </tr>
+          <tr>
+            <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DdZimlEAZFz/" target="_blank">AD04 — Sabe porque aquele remédio não resolve sua dor?</a></td>
+            <td>R$ 18,76</td><td class="green">4</td><td class="green">R$ 4,69</td><td>7</td><td>511</td>
+          </tr>
+          <tr>
+            <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfzmDjlgzv0/" target="_blank">AD08 — Caso Givaldo</a></td>
+            <td>R$ 19,35</td><td class="green">1</td><td class="orange">R$ 19,35</td><td>6</td><td>551</td>
+          </tr>
+          <tr class="muted">
+            <td><a class="ad-link" href="https://www.instagram.com/p/DdHo7skAAap/" target="_blank">AD02 — Sua dor melhora por alguns dias e volta</a></td>
+            <td>R$ 6,59</td><td>—</td><td>—</td><td>2</td><td>240</td>
+          </tr>
+          <tr class="muted">
+            <td><a class="ad-link" href="https://www.instagram.com/p/DdZimekAc2x/" target="_blank">AD06 — E se existisse um vídeo que te explica</a></td>
+            <td>R$ 2,95</td><td>—</td><td>—</td><td>1</td><td>81</td>
+          </tr>
+          <tr class="muted">
+            <td><a class="ad-link" href="https://www.instagram.com/p/DefXQPPAjGb/" target="_blank">AD07 — Esse resultado de exame</a></td>
+            <td>R$ 0,81</td><td>—</td><td>—</td><td>0</td><td>33</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CAMPANHA BIA -->
+  <div class="campaign-card">
+    <div class="camp-header">
+      <div>
+        <div class="camp-title">[Leads] [WPP] - Bia - Pacientes Local - Adv+</div>
+        <div class="camp-sub">Campanha · Meta Ads &nbsp;|&nbsp; Objetivo: Conversas no WhatsApp &nbsp;|&nbsp; 4 criativos com veiculação &nbsp;·&nbsp; No ar desde 16/11</div>
+      </div>
+      <div class="camp-badges">
+        <div class="badge badge-new">Nova</div>
+        <div class="badge badge-active">Ativa</div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="met-col">
+        <div class="met-col-title">Investimento</div>
+        <div class="met-item">
+          <div class="met-label">Valor Investido</div>
+          <div class="met-value lg purple">R$ 221,01</div>
+        </div>
+        <div class="met-item">
+          <div class="met-label">CPM · Cliques no Link</div>
+          <div class="met-value sm">R$ 35,29 &nbsp;·&nbsp; 57 cliques</div>
+        </div>
+      </div>
+      <div class="met-col">
+        <div class="met-col-title">Alcance e Impressões</div>
+        <div class="met-item">
+          <div class="met-label">Impressões</div>
+          <div class="met-value lg">6.262</div>
+        </div>
+        <div class="met-item">
+          <div class="met-label">Alcance</div>
+          <div class="met-value">3.430</div>
+        </div>
+        <div class="met-item">
+          <div class="met-label">CTR (link)</div>
+          <div class="met-value sm">0,91%</div>
+        </div>
+      </div>
+      <div class="met-col">
+        <div class="met-col-title">Resultados</div>
+        <div class="met-item">
+          <div class="met-label">Conversas Geradas</div>
+          <div class="met-value lg orange">32</div>
+        </div>
+        <div class="met-item">
+          <div class="met-label">Custo por Conversa</div>
+          <div class="met-value orange">R$ 6,91</div>
+        </div>
+      </div>
+    </div>
+    <div class="ads-section">
+      <div class="ads-heading">Detalhamento por Criativo</div>
+      <table>
+        <thead>
+          <tr><th>Criativo</th><th>Investido</th><th>Conversas</th><th>Custo / Conversa</th><th>Cliques (link)</th><th>Impressões</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfzmDA9grV5/" target="_blank">AD04 — Acabar com a dor sem remédio</a> <span class="chip chip-vol">Mais Conversas</span> <span class="chip chip-best">Melhor Custo</span></td>
+            <td>R$ 191,90</td><td class="green">30</td><td class="green">R$ 6,40</td><td>52</td><td>5.292</td>
+          </tr>
+          <tr>
+            <td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DfzmAF0gbJP/" target="_blank">AD01 — Recebeu o laudo</a></td>
+            <td>R$ 13,20</td><td class="green">2</td><td class="orange">R$ 6,60</td><td>3</td><td>454</td>
+          </tr>
+          <tr class="muted">
+            <td><a class="ad-link" href="https://www.instagram.com/p/DfzmCFtgju_/" target="_blank">AD03 — Quando você toma remédio</a></td>
+            <td>R$ 11,52</td><td>—</td><td>—</td><td>0</td><td>373</td>
+          </tr>
+          <tr class="muted">
+            <td><a class="ad-link" href="https://www.instagram.com/p/DfzmBTCA1hz/" target="_blank">AD02 — Choquinho, ultrassom, gelo</a></td>
+            <td>R$ 4,39</td><td>—</td><td>—</td><td>2</td><td>143</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- GOOGLE ADS -->
+  <div class="section-header" style="margin-top: 40px;">
+    <h3>Performance — Google Ads (Novembro/2026)</h3>
+    <div class="badge badge-google">Pesquisa</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="note-box warn"><b>Aguardando dados:</b> números do Google Ads de novembro ainda não incluídos.</div>
+
+</div>
+
+<div class="footer">
+  Relatório gerado por <span>Arrive In Digital</span> &nbsp;·&nbsp; Meta Ads + Google Ads: Novembro 2026 (01/11 — 30/11)
+</div>
+
+</body>
+</html>
