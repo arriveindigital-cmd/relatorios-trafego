@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Marketing — Ana Gabi Borges | 02/12 a 29/12/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #101012; --card: #18181B; --purple: #8B7FD6; --purple-light: #A78BFA;
+  --teal: #94A3B8; --green: #4ADE80; --orange: #FB923C; --red: #F87171;
+  --text: #F1F0FF; --text-muted: #8E8E96; --border: #27272A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; min-width: 900px; }
+.header { background: linear-gradient(135deg, #151517 0%, #1D1D20 40%, #151517 100%); padding: 24px 56px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.header::after { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(139,127,214,0.15) 0%, transparent 70%); pointer-events: none; }
+.avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--purple-light)); box-shadow: 0 0 0 4px rgba(139,127,214,0.2); }
+.header-text h1 { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+.header-text h2 { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+.header-text .period-tag { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: rgba(139,127,214,0.2); color: var(--purple-light); border: 1px solid rgba(139,127,214,0.3); }
+.overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+.ov-item { background: var(--card); padding: 24px 28px; }
+.ov-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+.ov-value { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+.ov-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.ov-purple .ov-value { color: var(--purple-light); } .ov-green .ov-value { color: var(--green); } .ov-teal .ov-value { color: var(--teal); } .ov-orange .ov-value { color: var(--orange); } .ov-red .ov-value { color: var(--red); }
+.content { padding: 40px 56px 56px; }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.section-header h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.section-line { flex: 1; height: 1px; background: var(--border); }
+.badge { font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+.badge-perf { background: rgba(139,127,214,0.2); color: var(--purple-light); border: 1px solid rgba(139,127,214,0.35); }
+.badge-brand { background: rgba(148,163,184,0.15); color: var(--teal); border: 1px solid rgba(148,163,184,0.3); }
+.badge-off { background: rgba(142,142,150,0.12); color: var(--text-muted); border: 1px solid rgba(142,142,150,0.2); }
+.badge-warn { background: rgba(251,146,60,0.15); color: var(--orange); border: 1px solid rgba(251,146,60,0.3); }
+.campaign-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+.camp-header { padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: linear-gradient(to right, rgba(139,127,214,0.08) 0%, transparent 100%); }
+.camp-header.brand-grad { background: linear-gradient(to right, rgba(148,163,184,0.07) 0%, transparent 100%); }
+.camp-title { font-size: 15px; font-weight: 700; color: #fff; }
+.camp-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.camp-badges { display: flex; gap: 8px; align-items: center; }
+.metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.met-col { padding: 24px 28px; border-right: 1px solid var(--border); }
+.met-col:last-child { border-right: none; }
+.met-col-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.met-col-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.met-item { margin-bottom: 16px; }
+.met-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+.met-value { font-size: 20px; font-weight: 700; color: var(--text); }
+.met-value.lg { font-size: 28px; letter-spacing: -0.5px; }
+.met-value.sm { font-size: 14px; font-weight: 500; }
+.met-value.purple { color: var(--purple-light); } .met-value.green { color: var(--green); } .met-value.teal { color: var(--teal); } .met-value.orange { color: var(--orange); } .met-value.red { color: var(--red); }
+.ads-section { border-top: 1px solid var(--border); padding: 20px 28px 24px; }
+.ads-heading { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); font-weight: 700; margin-bottom: 14px; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+td { font-size: 13px; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+td.bold { font-weight: 600; } td.green { color: var(--green); font-weight: 600; } td.orange { color: var(--orange); font-weight: 600; } td.muted { color: var(--text-muted); }
+.chip { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+.chip-best { background: rgba(74,222,128,0.15); color: var(--green); }
+.chip-vol { background: rgba(167,139,250,0.15); color: var(--purple-light); }
+.chip-warn { background: rgba(251,146,60,0.15); color: var(--orange); }
+.note-box { margin: 0 28px 20px; padding: 12px 16px; background: rgba(251,146,60,0.06); border: 1px solid rgba(251,146,60,0.25); border-radius: 10px; font-size: 12px; color: var(--text-muted); }
+.note-box b { color: var(--orange); }
+.ad-link { color: var(--purple-light); text-decoration: none; border-bottom: 1px dotted rgba(167,139,250,0.5); }
+.ad-link:hover { border-bottom-style: solid; }
+.footer { text-align: center; padding: 28px 56px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+.footer span { color: var(--purple-light); font-weight: 600; }
+</style></head><body>
+<div class="header"><div class="avatar"></div><div class="header-text"><h1>Ana Gabi Borges</h1><h2>Relatório de Marketing Digital</h2><div class="period-tag">02/12 a 29/12/2026</div></div></div>
+<div class="overview">
+  <div class="ov-item ov-purple"><div class="ov-label">Investimento (Meta Ads)</div><div class="ov-value">R$ 735,79</div><div class="ov-sub">02/12 a 29/12 (28 dias)</div></div>
+  <div class="ov-item ov-red"><div class="ov-label">Faturamento (Vendas)</div><div class="ov-value">R$ 188,00</div><div class="ov-sub">4 vendas · ROAS 0,27×</div></div>
+  <div class="ov-item ov-teal"><div class="ov-label">Visitas ao Perfil</div><div class="ov-value">71</div><div class="ov-sub">2 posts impulsionados · R$ 0,50/visita</div></div>
+  <div class="ov-item "><div class="ov-label">Alcance</div><div class="ov-value">7.944</div><div class="ov-sub">13.347 impressões · freq. 1,68×</div></div>
+</div>
+<div class="content">
+
+  <div class="note-box"><b>Conta ainda não registrada no roster oficial</b> — achada numa varredura completa de contas em 09/11/2026 ("ainda sem dono identificado"), mas tem gasto e campanhas reais desde 02/12/2026. Este é o primeiro relatório formal. <b>Confirmar com o Erik</b> se deve virar cadastro oficial em `clientes-ativos.md`/CLAUDE.md.</div>
+
+  <div class="note-box"><b>ROAS abaixo de 1 (0,27×):</b> campanha de vendas é um produto de baixo ticket ("21 Dias de Prosperidade", ~R$47/venda) — R$683,95 investidos geraram R$188,00 de faturamento rastreado pelo pixel. Pode haver backend/upsell que o pixel não captura, mas, pelo dado disponível, a campanha está dando prejuízo direto. Sinalizar antes de continuar escalando.</div>
+
+  <div class="section-header"><h3>Performance</h3><div class="badge badge-perf">Conversão</div><div class="badge badge-warn">ROAS baixo</div><div class="section-line"></div></div>
+
+<div class="campaign-card">
+  <div class="camp-header"><div><div class="camp-title">[VENDAS][VSL] - [Gabi Borges][21 Dias Prosperidade] - Dez26</div><div class="camp-sub">Campanha · Meta Ads | Objetivo: Vendas (compra via pixel) | 14 criativos ativos (Reels)</div></div>
+  <div class="camp-badges"><div class="badge badge-perf">Performance</div><div class="badge badge-off">Ativa</div></div></div>
+  <div class="metrics-grid">
+    <div class="met-col"><div class="met-col-title">Período e Investimento</div>
+      <div class="met-item"><div class="met-label">Período Analisado</div><div class="met-value sm">02/12/2026 — 29/12/2026</div></div>
+      <div class="met-item"><div class="met-label">Valor Investido</div><div class="met-value lg purple">R$ 683,95</div></div>
+      <div class="met-item"><div class="met-label">CPM · Cliques</div><div class="met-value sm">R$ 60,39 &nbsp;·&nbsp; 398 cliques</div></div></div>
+    <div class="met-col"><div class="met-col-title">Alcance e Impressões</div>
+      <div class="met-item"><div class="met-label">Impressões</div><div class="met-value lg">11.326</div></div>
+      <div class="met-item"><div class="met-label">Alcance</div><div class="met-value">6.259</div></div>
+      <div class="met-item"><div class="met-label">Frequência · CTR (link)</div><div class="met-value sm">1,81× &nbsp;·&nbsp; 2,23%</div></div></div>
+    <div class="met-col"><div class="met-col-title">Resultados de Performance</div>
+      <div class="met-item"><div class="met-label">Vendas · Faturamento</div><div class="met-value lg red">4 &nbsp;·&nbsp; R$188,00</div></div>
+      <div class="met-item"><div class="met-label">Custo por Venda · ROAS</div><div class="met-value orange">R$ 170,99 &nbsp;·&nbsp; 0,27×</div></div>
+      <div class="met-item"><div class="met-label">Melhor eficiência</div><div class="met-value sm">AD03 Sua mente te obedece &nbsp;·&nbsp; R$77,14/venda (2 vendas)</div></div></div>
+  </div>
+  <div class="ads-section"><div class="ads-heading">Detalhamento por Criativo (14 ativos)</div>
+  <table><thead><tr><th>Criativo</th><th>Investido</th><th>Vendas</th><th>Custo / Venda</th><th>CTR (link)</th><th>Impressões</th></tr></thead><tbody>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7CYmsDdf/" target="_blank" rel="noopener">AD03 — Sua mente te obedece</a> <span class="chip chip-best">Mais vendas · Melhor custo</span></td><td>R$ 154,27</td><td class="green">2</td><td class="green">R$ 77,14</td><td>2,35%</td><td>1.616</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu6rPsM4uc/" target="_blank" rel="noopener">AD01 — Antes de prosperar</a></td><td>R$ 101,20</td><td class="green">1</td><td class="orange">R$ 101,20</td><td>3,72%</td><td>1.668</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7Dv1slh1/" target="_blank" rel="noopener">AD04 — Se você tivesse</a></td><td>R$ 230,14</td><td class="green">1</td><td class="orange">R$ 230,14</td><td>3,32%</td><td>2.409</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7Gy2sAXU/" target="_blank" rel="noopener">AD08 — O dinheiro entra</a></td><td>R$ 38,27</td><td class="muted">0</td><td class="muted">—</td><td>3,67%</td><td>518</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7HImsfmH/" target="_blank" rel="noopener">AD09 — Angústia com dinheiro</a></td><td>R$ 34,41</td><td class="muted">0</td><td class="muted">—</td><td>1,51%</td><td>596</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7L1-MgCN/" target="_blank" rel="noopener">AD14 — Decisões mais importantes</a></td><td>R$ 30,87</td><td class="muted">0</td><td class="muted">—</td><td>3,02%</td><td>463</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7JlNM-6R/" target="_blank" rel="noopener">AD12 — Você não está faturando</a></td><td>R$ 24,36</td><td class="muted">0</td><td class="muted">—</td><td>0,63%</td><td>1.585</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7EVJMgxI/" target="_blank" rel="noopener">AD05 — Vida confortável</a></td><td>R$ 20,14</td><td class="muted">0</td><td class="muted">—</td><td>2,41%</td><td>290</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7F5Qs0jf/" target="_blank" rel="noopener">AD07 — Frases que ouviu</a></td><td>R$ 19,48</td><td class="muted">0</td><td class="muted">—</td><td>1,27%</td><td>393</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7Dc5sZLI/" target="_blank" rel="noopener">AD02 — Culpa não paga</a></td><td>R$ 10,20</td><td class="muted">0</td><td class="muted">—</td><td>1,52%</td><td>263</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7IkWMXGO/" target="_blank" rel="noopener">AD10 — Gasta por impulso</a></td><td>R$ 8,33</td><td class="muted">0</td><td class="muted">—</td><td>0,13%</td><td>770</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7Fg5MdUu/" target="_blank" rel="noopener">AD06 — Conquistei muita coisa</a></td><td>R$ 4,68</td><td class="muted">0</td><td class="muted">—</td><td>0,20%</td><td>500</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7K0ksALE/" target="_blank" rel="noopener">AD13 — Para onde foi todo o seu dinheiro</a></td><td>R$ 4,56</td><td class="muted">0</td><td class="muted">—</td><td>0,68%</td><td>146</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgu7KcfMs8G/" target="_blank" rel="noopener">AD11 — Você não tem vergonha</a></td><td>R$ 3,04</td><td class="muted">0</td><td class="muted">—</td><td>1,83%</td><td>109</td></tr>
+  </tbody></table></div>
+</div>
+
+<div class="campaign-card">
+  <div class="camp-header"><div><div class="camp-title">Post do Instagram: O que precisa mudar em você...</div><div class="camp-sub">Campanha · Meta Ads | Objetivo: Engajamento/Leads · 1 criativo (só 1 dia ativo até aqui)</div></div>
+  <div class="camp-badges"><div class="badge badge-perf">Performance</div><div class="badge badge-off">Ativa</div></div></div>
+  <div class="ads-section" style="border-top:none"><table><thead><tr><th>Post</th><th>Investido</th><th>Leads</th><th>Custo / Lead</th><th>CTR (link)</th><th>Impressões</th></tr></thead><tbody>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dhg1QHIMtFU/" target="_blank" rel="noopener">O que precisa mudar em você…</a></td><td>R$ 16,00</td><td>3</td><td class="green">R$ 5,33</td><td>0,42%</td><td>237</td></tr>
+  </tbody></table></div>
+</div>
+
+  <div class="section-header" style="margin-top:40px;"><h3>Branding</h3><div class="badge badge-brand">Reconhecimento</div><div class="section-line"></div></div>
+
+<div class="campaign-card">
+  <div class="camp-header brand-grad"><div><div class="camp-title">Posts impulsionados — Visitas ao Perfil do Instagram</div><div class="camp-sub">Objetivo: Visitas ao Perfil · 02/12/2026 — 29/12/2026</div></div>
+  <div class="camp-badges"><div class="badge badge-brand">Branding</div><div class="badge badge-off">Ativo</div></div></div>
+  <div class="ads-section" style="border-top:none"><table><thead><tr><th>Post</th><th>Investido</th><th>Visitas ao Perfil</th><th>Custo / Visita</th><th>CTR (link)</th><th>Impressões</th></tr></thead><tbody>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/DgeHJTLM8a9/" target="_blank" rel="noopener">Existem conquistas que nos…</a> <span class="chip chip-best">Melhor custo/visita</span></td><td>R$ 17,95</td><td>64</td><td class="green">R$ 0,28</td><td>4,38%</td><td>1.484</td></tr>
+  <tr><td class="bold"><a class="ad-link" href="https://www.instagram.com/p/Dgdjwp3MbRz/" target="_blank" rel="noopener">O cliente não é seu. Ele é do…</a></td><td>R$ 17,84</td><td>7</td><td class="orange">R$ 2,55</td><td>2,01%</td><td>299</td></tr>
+  </tbody></table></div>
+</div>
+
+</div>
+<div class="footer">Relatório gerado por <span>Arrive In Digital</span> &nbsp;·&nbsp; Período: 02/12 a 29/12/2026 &nbsp;·&nbsp; Dados: Meta Ads Manager</div>
+</body></html>
